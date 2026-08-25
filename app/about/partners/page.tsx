@@ -3,6 +3,7 @@ import { getCollection, mediaUrl } from "@/lib/cms";
 import { getPage } from "@/lib/page-helpers";
 import type { Partner, Project } from "@/lib/types";
 import PageHeader from "@/components/PageHeader";
+import RevealGroup from "@/components/RevealGroup";
 import Prose from "@/components/Prose";
 import { Card, Container, Section, SectionHeading, Tag } from "@/components/ui";
 
@@ -37,7 +38,7 @@ export default async function PartnersPage() {
       <Container className="py-10 sm:py-14">
         {page ? <Prose blocks={page.blocks} /> : null}
 
-        <ul className="mt-10 grid gap-5 md:grid-cols-3">
+        <RevealGroup className="mt-10 grid gap-5 md:grid-cols-3">
           {partners.map((partner) => (
             <li key={partner.slug}>
               <Card className="flex h-full flex-col p-6">
@@ -56,7 +57,7 @@ export default async function PartnersPage() {
               </Card>
             </li>
           ))}
-        </ul>
+        </RevealGroup>
       </Container>
 
       <Section tone="sunken">

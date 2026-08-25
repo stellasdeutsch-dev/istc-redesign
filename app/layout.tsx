@@ -4,6 +4,7 @@ import { getSingle } from "@/lib/cms";
 import type { Navigation, SiteSettings } from "@/lib/types";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import RouteTransition from "@/components/RouteTransition";
 import { themeScript } from "@/components/ThemeToggle";
 import "./globals.css";
 
@@ -19,6 +20,14 @@ const inter = Inter({
   variable: "--font-inter",
   display: "swap",
 });
+
+/**
+ * Marks the document as JavaScript-capable before first paint. Entrance and
+ * reveal states are scoped to `html.js`, so a reader without JavaScript sees
+ * finished content instead of elements waiting for an observer that will never
+ * run.
+ */
+const jsFlagScript = `document.documentElement.classList.add("js");`;
 
 export const metadata: Metadata = {
   title: {
@@ -39,6 +48,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang="en" className={`${poppins.variable} ${inter.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: jsFlagScript }} />
       </head>
       <body className="flex min-h-screen flex-col bg-bg text-text">
         <a href="#main" className="skip-link">
@@ -46,7 +56,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         </a>
         <SiteHeader navigation={navigation} />
         <main id="main" className="flex-1">
-          {children}
+          <RouteTransition>{children}</RouteTransition>
         </main>
         <SiteFooter navigation={navigation} settings={settings} />
       </body>

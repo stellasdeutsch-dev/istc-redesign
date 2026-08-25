@@ -5,6 +5,7 @@ import { getCollection } from "@/lib/cms";
 import type { Project, ThematicArea } from "@/lib/types";
 import { formatDate, formatDateRange } from "@/lib/format";
 import PageHeader from "@/components/PageHeader";
+import RevealGroup from "@/components/RevealGroup";
 import ProjectVisual from "@/components/ProjectVisual";
 import { ArrowIcon, ButtonLink, Card, Container, Section, SectionHeading, StatusTag, Tag } from "@/components/ui";
 
@@ -223,10 +224,10 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                 </ButtonLink>
               }
             />
-            <ul className="grid gap-5 md:grid-cols-3">
+            <RevealGroup className="grid gap-5 md:grid-cols-3">
               {related.map((item) => (
                 <li key={item.slug}>
-                  <Card interactive className="flex h-full flex-col p-5">
+                  <Card interactive className="group flex h-full flex-col p-5">
                     <div className="flex items-center gap-2">
                       <StatusTag status={item.status} />
                       <span className="text-[12px] text-muted tabular">{item.code}</span>
@@ -248,7 +249,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                   </Card>
                 </li>
               ))}
-            </ul>
+            </RevealGroup>
           </Container>
         </Section>
       ) : null}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/PageHeader";
+import RevealGroup from "@/components/RevealGroup";
 import { ButtonLink, Card, Container, Section, SectionHeading } from "@/components/ui";
 
 export const metadata: Metadata = {
@@ -44,6 +45,11 @@ const changes = [
     after: "All content is fetched through one CMS layer. Editors work in Strapi; the site reads the same shapes from a JSON seed when no CMS is connected.",
   },
   {
+    area: "Motion",
+    before: "The interface was entirely static: nothing signalled that a filter had changed the list, and hover states were instant colour swaps.",
+    after: "Content reveals as it scrolls into view, statistics count up, filtered results re-animate so the change is visible, and cards, buttons and the header respond to interaction. Every effect is skipped under prefers-reduced-motion, and no starting state can leave content hidden if JavaScript never runs.",
+  },
+  {
     area: "Themes and preferences",
     before: "Light only, with no reduced-motion handling.",
     after: "Light and dark themes built from the same semantic tokens, defaulting to the operating system preference, plus full prefers-reduced-motion support.",
@@ -78,7 +84,7 @@ export default function RedesignNotesPage() {
       />
 
       <Container className="py-10 sm:py-14">
-        <ul className="grid gap-5">
+        <RevealGroup className="grid gap-5">
           {changes.map((change, index) => (
             <li key={change.area}>
               <Card className="p-6 sm:p-7">
@@ -105,7 +111,7 @@ export default function RedesignNotesPage() {
               </Card>
             </li>
           ))}
-        </ul>
+        </RevealGroup>
       </Container>
 
       <Section tone="sunken">
@@ -115,7 +121,7 @@ export default function RedesignNotesPage() {
             title="Decisions that need ISTC input"
             lead="These are content questions rather than design ones, and were left as they are rather than guessed at."
           />
-          <ul className="grid gap-4 md:grid-cols-2">
+          <RevealGroup className="grid gap-4 md:grid-cols-2">
             {openQuestions.map(([title, detail]) => (
               <li key={title}>
                 <Card className="h-full p-5">
@@ -124,7 +130,7 @@ export default function RedesignNotesPage() {
                 </Card>
               </li>
             ))}
-          </ul>
+          </RevealGroup>
         </Container>
       </Section>
     </>

@@ -136,10 +136,14 @@ export default function ProjectExplorer({ projects, areas, basePath }: Props) {
           hint="Try removing a filter, or search for a project number such as GE-2506."
         />
       ) : (
-        <ul className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <ul
+          data-results=""
+          key={`${query}|${area}|${country}|${status}|${sort}`}
+          className="grid gap-5 md:grid-cols-2 xl:grid-cols-3"
+        >
           {results.map((project) => (
             <li key={project.slug}>
-              <Card interactive className="flex h-full flex-col overflow-hidden">
+              <Card interactive className="group flex h-full flex-col overflow-hidden">
                 <ProjectVisual
                   code={project.code}
                   area={areas.find((item) => item.slug === project.thematicAreas[0])}

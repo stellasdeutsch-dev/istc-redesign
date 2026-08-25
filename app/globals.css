@@ -198,6 +198,132 @@ h4,
   background: var(--accent);
 }
 
+/* ---------------------------------------------------------------------------
+   Motion.
+
+   Three rules govern everything below:
+   1. Motion is opt-in per element, never global — no element moves without a
+      reason a reader could name.
+   2. Every entrance state is nested inside `prefers-reduced-motion:
+      no-preference` AND `html.js`. A reader who asks for less motion, or whose
+      JavaScript never runs, sees finished content rather than a blank page.
+   3. Durations stay under 600ms and easing decelerates, so the interface feels
+      responsive rather than staged.
+--------------------------------------------------------------------------- */
+
+@theme inline {
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-quick: 180ms;
+  --duration-base: 320ms;
+  --duration-reveal: 560ms;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Scroll reveal. The hidden state only exists once JS has confirmed it can
+     remove it again. */
+  html.js [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    transition:
+      opacity var(--duration-reveal) cubic-bezier(0.16, 1, 0.3, 1),
+      transform var(--duration-reveal) cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+
+  html.js [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Staggered lists: the items themselves carry the hidden state, so the list
+     element keeps its semantics and no wrapper is introduced. */
+  html.js [data-reveal-group] > * {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    transition:
+      opacity var(--duration-reveal) cubic-bezier(0.16, 1, 0.3, 1),
+      transform var(--duration-reveal) cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  html.js [data-reveal-group] > *.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Hero copy animates on load rather than on scroll — it is already in view. */
+  html.js [data-enter] {
+    animation: fade-up var(--duration-reveal) cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: var(--enter-delay, 0ms);
+  }
+
+  /* Result lists re-animate when a filter changes, which makes the change
+     legible instead of an instant swap the eye can miss. */
+  html.js [data-results] > * {
+    animation: fade-up var(--duration-base) cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /* A short stagger across the first rows keeps a long result set from
+     arriving as a single block. */
+  html.js [data-results] > *:nth-child(1) { animation-delay: 0ms; }
+  html.js [data-results] > *:nth-child(2) { animation-delay: 45ms; }
+  html.js [data-results] > *:nth-child(3) { animation-delay: 90ms; }
+  html.js [data-results] > *:nth-child(4) { animation-delay: 135ms; }
+  html.js [data-results] > *:nth-child(5) { animation-delay: 180ms; }
+  html.js [data-results] > *:nth-child(n + 6) { animation-delay: 215ms; }
+
+  [data-menu] {
+    animation: pop-in var(--duration-quick) cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  [data-route-fade] {
+    animation: fade-in var(--duration-base) ease-out both;
+  }
+}
+
+@media print {
+  html.js [data-reveal],
+  html.js [data-reveal-group] > *,
+  html.js [data-enter],
+  html.js [data-results] > * {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}
+
 .skip-link {
   position: absolute;
   left: 1rem;

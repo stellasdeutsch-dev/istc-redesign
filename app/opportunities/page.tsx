@@ -4,6 +4,7 @@ import { getCollection } from "@/lib/cms";
 import type { Job, Page, Tender } from "@/lib/types";
 import { deadlineLabel } from "@/lib/format";
 import PageHeader from "@/components/PageHeader";
+import RevealGroup from "@/components/RevealGroup";
 import { ArrowIcon, Card, Container, Section, SectionHeading, Tag } from "@/components/ui";
 
 export const metadata: Metadata = {
@@ -66,10 +67,10 @@ export default async function OpportunitiesPage() {
       />
 
       <Container className="py-10 sm:py-14">
-        <ul className="grid gap-5 md:grid-cols-2">
+        <RevealGroup className="grid gap-5 md:grid-cols-2">
           {routes.map((route) => (
             <li key={route.href}>
-              <Card interactive className="flex h-full flex-col p-6 sm:p-7">
+              <Card interactive className="group flex h-full flex-col p-6 sm:p-7">
                 <div className="flex items-start justify-between gap-4">
                   <p className="text-[12px] font-semibold uppercase tracking-[0.07em] text-accent">
                     {route.audience}
@@ -92,7 +93,7 @@ export default async function OpportunitiesPage() {
               </Card>
             </li>
           ))}
-        </ul>
+        </RevealGroup>
       </Container>
 
       {openTenders.length > 0 ? (
@@ -103,10 +104,10 @@ export default async function OpportunitiesPage() {
               title="Open tenders"
               lead="Deadlines are shown in days remaining as well as dates."
             />
-            <ul className="grid gap-3">
+            <RevealGroup className="grid gap-3">
               {openTenders.slice(0, 4).map((tender) => (
                 <li key={tender.slug}>
-                  <Card interactive className="flex flex-col gap-2 p-5 sm:flex-row sm:items-center sm:justify-between">
+                  <Card interactive className="group flex flex-col gap-2 p-5 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                       <h3 className="text-[15px] font-semibold">
                         <Link
@@ -126,7 +127,7 @@ export default async function OpportunitiesPage() {
                   </Card>
                 </li>
               ))}
-            </ul>
+            </RevealGroup>
           </Container>
         </Section>
       ) : null}

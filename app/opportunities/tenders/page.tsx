@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getCollection } from "@/lib/cms";
 import type { Document, Tender } from "@/lib/types";
 import PageHeader from "@/components/PageHeader";
+import RevealGroup from "@/components/RevealGroup";
 import TenderExplorer from "@/components/TenderExplorer";
 import { Card, Container, FileIcon, Section, SectionHeading } from "@/components/ui";
 
@@ -43,7 +44,7 @@ export default async function TendersPage() {
             title="General conditions of contract"
             lead="These documents apply to every ISTC tender and must be read before submitting an offer."
           />
-          <ul className="grid gap-3">
+          <RevealGroup className="grid gap-3">
             {conditions.map((doc) => (
               <li key={doc.slug}>
                 <Card interactive className="flex flex-wrap items-center gap-4 p-5">
@@ -62,7 +63,7 @@ export default async function TendersPage() {
                 </Card>
               </li>
             ))}
-          </ul>
+          </RevealGroup>
         </Container>
       </Section>
     </>

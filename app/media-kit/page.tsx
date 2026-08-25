@@ -3,6 +3,7 @@ import { asset, getCollection, getSingle } from "@/lib/cms";
 import { getPage } from "@/lib/page-helpers";
 import type { MediaAsset, SiteSettings } from "@/lib/types";
 import PageHeader from "@/components/PageHeader";
+import RevealGroup from "@/components/RevealGroup";
 import Prose from "@/components/Prose";
 import { ButtonLink, Card, Container, Section, SectionHeading } from "@/components/ui";
 
@@ -94,7 +95,7 @@ export default async function MediaKitPage() {
         <Container>
           <SectionHeading eyebrow="Stay in touch" title="Channels and press contact" />
           <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-            <ul className="grid gap-4 sm:grid-cols-3">
+            <RevealGroup className="grid gap-4 sm:grid-cols-3">
               {channels.map((channel) => (
                 <li key={channel.name}>
                   <Card interactive className="h-full p-5">
@@ -110,7 +111,7 @@ export default async function MediaKitPage() {
                   </Card>
                 </li>
               ))}
-            </ul>
+            </RevealGroup>
 
             <Card className="p-6">
               <h3 className="text-[15px] font-semibold">Press contact</h3>

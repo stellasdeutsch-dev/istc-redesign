@@ -65,7 +65,7 @@ export function SectionHeading({
 /* ----------------------------------------------------------------- buttons */
 
 const buttonBase =
-  "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50";
+  "group/btn inline-flex items-center justify-center gap-2 rounded-lg font-medium transition duration-200 ease-out active:scale-[0.98] motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50";
 
 const buttonVariants = {
   primary: "bg-brand text-brand-contrast hover:bg-brand-strong",
@@ -170,7 +170,9 @@ export function Card({
   return (
     <div
       className={`relative rounded-xl border border-border bg-surface ${
-        interactive ? "transition hover:border-border-strong hover:shadow-card" : ""
+        interactive
+          ? "transition duration-300 ease-out hover:-translate-y-0.5 hover:border-border-strong hover:shadow-raised motion-reduce:hover:translate-y-0"
+          : ""
       } ${className}`}
     >
       {children}
@@ -191,7 +193,14 @@ export function EmptyState({ title, hint }: { title: string; hint: string }) {
 
 export function ArrowIcon({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden className={className}>
+    <svg
+      viewBox="0 0 16 16"
+      width="15"
+      height="15"
+      fill="none"
+      aria-hidden
+      className={`transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover/btn:translate-x-0.5 motion-reduce:transform-none ${className}`}
+    >
       <path
         d="M2.5 8h11M9.5 4l4 4-4 4"
         stroke="currentColor"

@@ -30,6 +30,9 @@ Three pages document the work itself:
   does not depend on colour.
 - **Typography** — 16px body copy on a defined scale, left-aligned, capped at 68
   characters. Inter for text and tabular figures, Poppins for display.
+- **Motion** — content reveals as it scrolls into view, statistics count up,
+  filtered results re-animate so the change is legible, and cards, buttons and
+  the header respond to interaction. See the caveats below for how it degrades.
 - **Themes** — light and dark from one set of semantic tokens, defaulting to the
   OS preference, with full `prefers-reduced-motion` support.
 - **No dead ends** — every navigation entry resolves to a real page, and the
@@ -99,4 +102,11 @@ strapi/       content-type schemas and setup guide
   icon and the code set in real text.
 - **Static deadlines.** Countdowns are computed at build time. The deploy
   workflow rebuilds weekly; a Strapi webhook can also trigger it.
+- **Motion degrades to nothing, safely.** Hidden starting states are scoped to
+  `html.js` — a class added by an inline script — so a reader without JavaScript
+  sees finished content rather than a blank page. `prefers-reduced-motion:
+  reduce` skips every entrance, print forces everything visible, and reveals run
+  on an IntersectionObserver with a rect-measuring fallback on scroll, resize and
+  layout change, so an observer that never fires cannot hide content. Counting
+  statistics always rest on the real figure.
 - This is a design prototype, not an official ISTC publication.

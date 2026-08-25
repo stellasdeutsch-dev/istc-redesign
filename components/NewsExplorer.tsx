@@ -115,9 +115,9 @@ export default function NewsExplorer({
       {results.length === 0 ? (
         <EmptyState title="Nothing matches those filters" hint="Try a broader year or clear the search term." />
       ) : (
-        <div className="grid gap-6">
+        <div data-results="" key={`${query}|${category}|${area}|${year}`} className="grid gap-6">
           {/* The newest item gets a wider card so the page has a clear entry point. */}
-          <Card interactive className="grid overflow-hidden md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
+          <Card interactive className="group grid overflow-hidden md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
             <img src={mediaUrls[lead.slug]} alt="" aria-hidden className="h-56 w-full object-cover md:h-full" />
             <div className="flex flex-col justify-center p-6 sm:p-8">
               <div className="flex flex-wrap items-center gap-2">
@@ -140,7 +140,7 @@ export default function NewsExplorer({
             <ul className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
               {rest.map((article) => (
                 <li key={article.slug}>
-                  <Card interactive className="flex h-full flex-col overflow-hidden">
+                  <Card interactive className="group flex h-full flex-col overflow-hidden">
                     <img
                       src={mediaUrls[article.slug]}
                       alt=""

@@ -24,12 +24,22 @@ export default function SiteHeader({ navigation }: { navigation: Navigation }) {
   const pathname = usePathname();
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const navRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setOpenGroup(null);
     setMobileOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    function onScroll() {
+      setScrolled(window.scrollY > 8);
+    }
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
@@ -50,7 +60,11 @@ export default function SiteHeader({ navigation }: { navigation: Navigation }) {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-bg/92 backdrop-blur-md">
+    <header
+      className={`sticky top-0 z-50 border-b bg-bg/92 backdrop-blur-md transition-[box-shadow,border-color] duration-300 ease-out ${
+        scrolled ? "border-border shadow-card" : "border-transparent"
+      }`}
+    >
       <Container>
         <div ref={navRef} className="flex h-16 items-center gap-6">
           <Link
@@ -79,11 +93,18 @@ export default function SiteHeader({ navigation }: { navigation: Navigation }) {
                       }`}
                     >
                       <span className={current ? "font-semibold" : ""}>{group.label}</span>
-                      <ChevronIcon className={expanded ? "rotate-180 transition" : "transition"} />
+                      <ChevronIcon
+                        className={`transition-transform duration-200 ease-out motion-reduce:transform-none ${
+                          expanded ? "rotate-180" : ""
+                        }`}
+                      />
                     </button>
 
                     {expanded ? (
-                      <div className="absolute left-0 top-full z-50 w-[340px] rounded-xl border border-border bg-surface p-2 shadow-raised">
+                      <div
+                        data-menu=""
+                        className="absolute left-0 top-full z-50 w-[340px] rounded-xl border border-border bg-surface p-2 shadow-raised"
+                      >
                         {group.summary ? (
                           <p className="px-3 py-2 text-[12.5px] leading-relaxed text-muted">
                             {group.summary}
@@ -95,7 +116,7 @@ export default function SiteHeader({ navigation }: { navigation: Navigation }) {
                               <Link
                                 href={link.href}
                                 aria-current={isCurrent(pathname, link.href) ? "page" : undefined}
-                                className="block rounded-lg px-3 py-2.5 transition hover:bg-surface-muted"
+                                className="block rounded-lg px-3 py-2.5 transition duration-200 ease-out hover:translate-x-0.5 hover:bg-surface-muted motion-reduce:hover:translate-x-0"
                               >
                                 <span className="block text-sm font-medium">{link.label}</span>
                                 {link.description ? (
@@ -158,7 +179,7 @@ export default function SiteHeader({ navigation }: { navigation: Navigation }) {
       </Container>
 
       {mobileOpen ? (
-        <div id="mobile-nav" className="border-t border-border bg-surface lg:hidden">
+        <div id="mobile-nav" data-menu="" className="border-t border-border bg-surface lg:hidden">
           <Container className="py-4">
             <nav aria-label="Primary mobile">
               <ul className="grid gap-5">

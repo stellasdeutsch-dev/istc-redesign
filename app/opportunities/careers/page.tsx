@@ -4,6 +4,7 @@ import { getCollection } from "@/lib/cms";
 import type { Job } from "@/lib/types";
 import { deadlineLabel, formatDate } from "@/lib/format";
 import PageHeader from "@/components/PageHeader";
+import RevealGroup from "@/components/RevealGroup";
 import { ArrowIcon, Card, Container, EmptyState, Tag } from "@/components/ui";
 
 export const metadata: Metadata = {
@@ -34,10 +35,10 @@ export default async function CareersPage() {
             hint="New roles are published here and announced through the newsroom."
           />
         ) : (
-          <ul className="grid gap-4">
+          <RevealGroup className="grid gap-4">
             {jobs.map((job) => (
               <li key={job.slug}>
-                <Card interactive className="flex flex-col gap-4 p-6 sm:flex-row sm:items-start sm:justify-between">
+                <Card interactive className="group flex flex-col gap-4 p-6 sm:flex-row sm:items-start sm:justify-between">
                   <div className="max-w-[60ch]">
                     <h2 className="text-[19px] font-semibold">
                       <Link
@@ -68,7 +69,7 @@ export default async function CareersPage() {
                 </Card>
               </li>
             ))}
-          </ul>
+          </RevealGroup>
         )}
       </Container>
     </>

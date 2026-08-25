@@ -5,6 +5,7 @@ import { getCollection, mediaUrl } from "@/lib/cms";
 import type { NewsArticle, Project, ThematicArea } from "@/lib/types";
 import { formatDate } from "@/lib/format";
 import PageHeader from "@/components/PageHeader";
+import RevealGroup from "@/components/RevealGroup";
 import { ArrowIcon, ButtonLink, Card, Container, Section, SectionHeading, StatusTag, Tag } from "@/components/ui";
 
 export async function generateStaticParams() {
@@ -122,10 +123,10 @@ export default async function ThematicAreaPage({ params }: { params: Promise<{ s
               </ButtonLink>
             }
           />
-          <ul className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <RevealGroup className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             {areaProjects.map((project) => (
               <li key={project.slug}>
-                <Card interactive className="flex h-full flex-col p-5">
+                <Card interactive className="group flex h-full flex-col p-5">
                   <div className="flex items-center gap-2">
                     <StatusTag status={project.status} />
                     <span className="text-[12px] text-muted tabular">{project.code}</span>
@@ -147,7 +148,7 @@ export default async function ThematicAreaPage({ params }: { params: Promise<{ s
                 </Card>
               </li>
             ))}
-          </ul>
+          </RevealGroup>
         </Container>
       </Section>
 
@@ -155,10 +156,10 @@ export default async function ThematicAreaPage({ params }: { params: Promise<{ s
         <Section>
           <Container>
             <SectionHeading eyebrow="Newsroom" title="Related news" />
-            <ul className="grid gap-5 md:grid-cols-3">
+            <RevealGroup className="grid gap-5 md:grid-cols-3">
               {areaNews.map((article) => (
                 <li key={article.slug}>
-                  <Card interactive className="flex h-full flex-col p-5">
+                  <Card interactive className="group flex h-full flex-col p-5">
                     <span className="text-[12px] text-muted tabular">
                       {formatDate(article.publishedOn)}
                     </span>
@@ -176,7 +177,7 @@ export default async function ThematicAreaPage({ params }: { params: Promise<{ s
                   </Card>
                 </li>
               ))}
-            </ul>
+            </RevealGroup>
           </Container>
         </Section>
       ) : null}

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getCollection, mediaUrl } from "@/lib/cms";
 import type { Project, ThematicArea } from "@/lib/types";
 import PageHeader from "@/components/PageHeader";
+import RevealGroup from "@/components/RevealGroup";
 import { ArrowIcon, Card, Container, Tag } from "@/components/ui";
 
 export const metadata: Metadata = {
@@ -29,10 +30,10 @@ export default async function ProgrammesPage() {
       />
 
       <Container className="py-10 sm:py-14">
-        <ul className="grid gap-6 lg:grid-cols-2">
+        <RevealGroup className="grid gap-6 lg:grid-cols-2">
           {areas.map((area) => (
             <li key={area.slug}>
-              <Card interactive className="flex h-full flex-col overflow-hidden">
+              <Card interactive className="group flex h-full flex-col overflow-hidden">
                 <div
                   className="flex items-center gap-4 px-6 py-5"
                   style={{ backgroundColor: area.surface }}
@@ -78,7 +79,7 @@ export default async function ProgrammesPage() {
               </Card>
             </li>
           ))}
-        </ul>
+        </RevealGroup>
       </Container>
     </>
   );

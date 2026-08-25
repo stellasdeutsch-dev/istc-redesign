@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/PageHeader";
+import RevealGroup from "@/components/RevealGroup";
 import {
   ButtonLink,
   Card,
@@ -211,11 +212,59 @@ export default function DesignSystemPage() {
       <Section>
         <Container>
           <SectionHeading
+            eyebrow="Motion"
+            title="What moves, and why"
+            lead="Motion is used to explain a change, never to decorate one. Every effect below is opt-in per element and disappears entirely when a reader asks for reduced motion."
+          />
+          <RevealGroup className="grid gap-4 md:grid-cols-2">
+            {[
+              ["Scroll reveal", "Sections and list items fade up as they enter the viewport, staggered by 70ms and capped at 350ms so long lists still settle quickly."],
+              ["Hero entrance", "Copy and image animate on load rather than on scroll, since they are already in view. Four steps, 80ms apart."],
+              ["Counting statistics", "Figures count up the first time they are seen. The resting state is always the real number, so a statistic can never be left showing zero."],
+              ["Result transitions", "Filtered lists re-animate when the filter set changes, which makes the change legible instead of an instant swap the eye can miss."],
+              ["Micro-interactions", "Cards lift 2px on hover, arrows nudge forward, buttons compress slightly on press, and the header gains a shadow once the page scrolls."],
+              ["Route changes", "Page content cross-fades on navigation, which also restarts entrance animations for the page being entered."],
+            ].map(([title, detail]) => (
+              <li key={title}>
+                <Card className="h-full p-5">
+                  <h3 className="text-[15px] font-semibold">{title}</h3>
+                  <p className="mt-1.5 text-[14px] leading-relaxed text-muted">{detail}</p>
+                </Card>
+              </li>
+            ))}
+          </RevealGroup>
+
+          <Card className="mt-6 p-6">
+            <h3 className="text-[16px] font-semibold">Three rules the motion layer enforces</h3>
+            <ol className="mt-3 grid gap-2.5 text-[14px] leading-relaxed text-muted">
+              <li>
+                <span className="font-medium text-text">Reduced motion removes it, not softens it.</span>{" "}
+                Under <code>prefers-reduced-motion: reduce</code>, every entrance state is skipped
+                and content renders finished.
+              </li>
+              <li>
+                <span className="font-medium text-text">No JavaScript, no hidden content.</span>{" "}
+                Hidden starting states are scoped to <code>html.js</code>, a class added by an inline
+                script. If the script never runs, nothing was ever hidden.
+              </li>
+              <li>
+                <span className="font-medium text-text">A reveal that never fires is still readable.</span>{" "}
+                Reveals are driven by an IntersectionObserver with a rect-measuring fallback on
+                scroll, resize and layout change — and print forces everything visible.
+              </li>
+            </ol>
+          </Card>
+        </Container>
+      </Section>
+
+      <Section tone="sunken">
+        <Container>
+          <SectionHeading
             eyebrow="Accessibility"
             title="Rules the components enforce"
             lead="These are not aspirations — they are properties of the shared components, so pages get them by default."
           />
-          <ul className="grid gap-4 md:grid-cols-2">
+          <RevealGroup className="grid gap-4 md:grid-cols-2">
             {[
               ["Colour is never the only signal", "Status, urgency and validation all carry a word or a shape alongside the colour."],
               ["Visible focus everywhere", "A single :focus-visible ring, including for links inside cards."],
@@ -233,7 +282,7 @@ export default function DesignSystemPage() {
                 </Card>
               </li>
             ))}
-          </ul>
+          </RevealGroup>
         </Container>
       </Section>
     </>

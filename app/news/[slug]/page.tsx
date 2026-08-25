@@ -5,6 +5,7 @@ import { getCollection, mediaUrl } from "@/lib/cms";
 import type { NewsArticle, ThematicArea } from "@/lib/types";
 import { formatDate } from "@/lib/format";
 import PageHeader from "@/components/PageHeader";
+import RevealGroup from "@/components/RevealGroup";
 import Prose from "@/components/Prose";
 import { ButtonLink, Card, Container, Section, SectionHeading, Tag } from "@/components/ui";
 
@@ -142,10 +143,10 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               </ButtonLink>
             }
           />
-          <ul className="grid gap-5 md:grid-cols-3">
+          <RevealGroup className="grid gap-5 md:grid-cols-3">
             {more.map((item) => (
               <li key={item.slug}>
-                <Card interactive className="flex h-full flex-col p-5">
+                <Card interactive className="group flex h-full flex-col p-5">
                   <span className="text-[12px] text-muted tabular">{formatDate(item.publishedOn)}</span>
                   <h3 className="mt-1.5 text-[16px] font-semibold leading-snug">
                     <Link
@@ -161,7 +162,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                 </Card>
               </li>
             ))}
-          </ul>
+          </RevealGroup>
         </Container>
       </Section>
     </>

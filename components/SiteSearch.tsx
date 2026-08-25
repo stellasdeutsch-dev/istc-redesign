@@ -94,7 +94,7 @@ export default function SiteSearch({ docs }: { docs: SearchDoc[] }) {
             <span className="font-medium text-text tabular">{results.length}</span>{" "}
             {results.length === 1 ? "result" : "results"} for “{query.trim()}”
           </p>
-          <ul className="grid gap-3">
+          <ul data-results="" key={`${query}|${type}`} className="grid gap-3">
             {results.map((doc) => (
               <li key={doc.href}>
                 <Link

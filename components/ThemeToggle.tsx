@@ -27,11 +27,19 @@ export default function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-muted transition hover:border-border-strong hover:text-text"
+      className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-muted transition duration-200 ease-out hover:border-border-strong hover:text-text active:scale-95 motion-reduce:active:scale-100"
       aria-label={ready ? `Switch to ${theme === "dark" ? "light" : "dark"} theme` : "Switch theme"}
       aria-pressed={ready ? theme === "dark" : undefined}
     >
-      <svg viewBox="0 0 20 20" width="17" height="17" fill="none" aria-hidden>
+      <svg
+        viewBox="0 0 20 20"
+        width="17"
+        height="17"
+        fill="none"
+        aria-hidden
+        className="transition-transform duration-300 ease-out motion-reduce:transform-none"
+        style={{ transform: theme === "dark" ? "rotate(-18deg)" : "rotate(0deg)" }}
+      >
         {theme === "dark" ? (
           <path
             d="M15.5 12.3A6.2 6.2 0 0 1 7.7 4.5a6.2 6.2 0 1 0 7.8 7.8Z"

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getCollection, mediaUrl } from "@/lib/cms";
 import type { CommitteeMember, MemberState } from "@/lib/types";
 import PageHeader from "@/components/PageHeader";
+import RevealGroup from "@/components/RevealGroup";
 import { ArrowIcon, Card, Container, Section, SectionHeading, Tag } from "@/components/ui";
 
 export const metadata: Metadata = {
@@ -92,10 +93,10 @@ export default async function GovernancePage() {
             lead="The Committee advises the Governing Board and Executive Director on scientific, technical and programmatic matters. Members serve in a personal capacity, not as representatives of their institutions."
           />
 
-          <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+          <RevealGroup className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
             {committee.map((member) => (
               <li key={member.slug}>
-                <Card interactive className="flex h-full flex-col p-6">
+                <Card interactive className="group flex h-full flex-col p-6">
                   {member.photo ? (
                     <img
                       src={mediaUrl(member.photo)}
@@ -130,7 +131,7 @@ export default async function GovernancePage() {
                 </Card>
               </li>
             ))}
-          </ul>
+          </RevealGroup>
         </Container>
       </Section>
 

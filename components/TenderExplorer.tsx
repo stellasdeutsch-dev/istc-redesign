@@ -127,7 +127,7 @@ export default function TenderExplorer({ tenders, today }: { tenders: Tender[]; 
                   <th scope="col" className="px-4 py-3 font-semibold">Status</th>
                 </tr>
               </thead>
-              <tbody className="text-sm">
+              <tbody data-results="" key={`${query}|${category}|${status}|${country}`} className="text-sm">
                 {results.map((tender) => {
                   const remaining = daysUntil(tender.deadline, now);
                   const urgent = tender.status === "open" && remaining >= 0 && remaining <= 14;
@@ -168,7 +168,11 @@ export default function TenderExplorer({ tenders, today }: { tenders: Tender[]; 
             </table>
           </div>
 
-          <ul className="grid gap-4 md:hidden">
+          <ul
+            data-results=""
+            key={`${query}|${category}|${status}|${country}`}
+            className="grid gap-4 md:hidden"
+          >
             {results.map((tender) => {
               const remaining = daysUntil(tender.deadline, now);
               const urgent = tender.status === "open" && remaining >= 0 && remaining <= 14;

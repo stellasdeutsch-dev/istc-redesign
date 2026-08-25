@@ -10,6 +10,9 @@ import type {
   ThematicArea,
 } from "@/lib/types";
 import { formatDate } from "@/lib/format";
+import CountUp from "@/components/CountUp";
+import Reveal from "@/components/Reveal";
+import RevealGroup from "@/components/RevealGroup";
 import ProjectVisual from "@/components/ProjectVisual";
 import {
   ArrowIcon,
@@ -44,16 +47,31 @@ export default async function HomePageRoute() {
         <Container className="py-14 sm:py-20">
           <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-16">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.09em] text-accent">
+              <p
+                data-enter=""
+                className="text-xs font-semibold uppercase tracking-[0.09em] text-accent"
+              >
                 {home.heroEyebrow}
               </p>
-              <h1 className="mt-4 text-[38px] font-semibold leading-[1.08] sm:text-[52px]">
+              <h1
+                data-enter=""
+                style={{ "--enter-delay": "80ms" } as React.CSSProperties}
+                className="mt-4 text-[38px] font-semibold leading-[1.08] sm:text-[52px]"
+              >
                 {home.heroTitle}
               </h1>
-              <p className="mt-5 max-w-[56ch] text-[18px] leading-relaxed text-muted">
+              <p
+                data-enter=""
+                style={{ "--enter-delay": "160ms" } as React.CSSProperties}
+                className="mt-5 max-w-[56ch] text-[18px] leading-relaxed text-muted"
+              >
                 {home.heroLead}
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div
+                data-enter=""
+                style={{ "--enter-delay": "240ms" } as React.CSSProperties}
+                className="mt-8 flex flex-wrap gap-3"
+              >
                 <ButtonLink href={home.heroPrimaryCta.href} size="lg">
                   {home.heroPrimaryCta.label}
                   <ArrowIcon />
@@ -64,7 +82,11 @@ export default async function HomePageRoute() {
               </div>
             </div>
 
-            <figure className="relative">
+            <figure
+              data-enter=""
+              style={{ "--enter-delay": "160ms" } as React.CSSProperties}
+              className="relative"
+            >
               <img
                 src={mediaUrl(home.heroImage)}
                 alt={home.heroImage.alternativeText ?? ""}
@@ -76,36 +98,43 @@ export default async function HomePageRoute() {
             </figure>
           </div>
 
-          <dl className="mt-14 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+          <RevealGroup
+            as="dl"
+            className="mt-14 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4"
+          >
             {home.stats.map((stat) => (
               <div key={stat.label} className="bg-surface p-5">
                 <dt className="text-[13px] font-medium text-muted">{stat.label}</dt>
-                <dd className="mt-1 font-display text-[30px] font-semibold tabular">{stat.value}</dd>
+                <dd className="mt-1 font-display text-[30px] font-semibold tabular">
+                  <CountUp value={stat.value} />
+                </dd>
                 <p className="mt-1 text-[12.5px] leading-relaxed text-muted">{stat.detail}</p>
               </div>
             ))}
-          </dl>
+          </RevealGroup>
         </Container>
       </section>
 
       {/* ------------------------------------------------------ thematic areas */}
       <Section>
         <Container>
-          <SectionHeading
-            eyebrow="What we fund"
-            title="Four thematic areas"
-            lead={home.missionStatement}
-            action={
-              <ButtonLink href="/work/programmes" variant="outline">
-                All thematic areas
-              </ButtonLink>
-            }
-          />
+          <Reveal>
+            <SectionHeading
+              eyebrow="What we fund"
+              title="Four thematic areas"
+              lead={home.missionStatement}
+              action={
+                <ButtonLink href="/work/programmes" variant="outline">
+                  All thematic areas
+                </ButtonLink>
+              }
+            />
+          </Reveal>
 
-          <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+          <RevealGroup className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
             {areas.map((area) => (
               <li key={area.slug}>
-                <Card interactive className="flex h-full flex-col p-6">
+                <Card interactive className="group flex h-full flex-col p-6">
                   <span
                     className="flex h-12 w-12 items-center justify-center rounded-xl"
                     style={{ backgroundColor: area.surface }}
@@ -129,23 +158,25 @@ export default async function HomePageRoute() {
                 </Card>
               </li>
             ))}
-          </ul>
+          </RevealGroup>
         </Container>
       </Section>
 
       {/* ------------------------------------------------------ audience paths */}
       <Section tone="sunken">
         <Container>
-          <SectionHeading
-            eyebrow="Get involved"
-            title="Four ways to work with ISTC"
-            lead="Each route states who it is for and what it asks of you, so you can tell in one line whether it applies."
-          />
+          <Reveal>
+            <SectionHeading
+              eyebrow="Get involved"
+              title="Four ways to work with ISTC"
+              lead="Each route states who it is for and what it asks of you, so you can tell in one line whether it applies."
+            />
+          </Reveal>
 
-          <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+          <RevealGroup className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
             {home.audiencePaths.map((path) => (
               <li key={path.href}>
-                <Card interactive className="flex h-full flex-col p-6">
+                <Card interactive className="group flex h-full flex-col p-6">
                   <p className="text-[12px] font-semibold uppercase tracking-[0.07em] text-accent">
                     {path.audience}
                   </p>
@@ -161,28 +192,30 @@ export default async function HomePageRoute() {
                 </Card>
               </li>
             ))}
-          </ul>
+          </RevealGroup>
         </Container>
       </Section>
 
       {/* ----------------------------------------------------------- projects */}
       <Section>
         <Container>
-          <SectionHeading
-            eyebrow="Our work"
-            title="Projects underway"
-            lead="Every funded project has a public record: budget, partners, countries and what it aims to change."
-            action={
-              <ButtonLink href="/work/projects" variant="outline">
-                All projects
-              </ButtonLink>
-            }
-          />
+          <Reveal>
+            <SectionHeading
+              eyebrow="Our work"
+              title="Projects underway"
+              lead="Every funded project has a public record: budget, partners, countries and what it aims to change."
+              action={
+                <ButtonLink href="/work/projects" variant="outline">
+                  All projects
+                </ButtonLink>
+              }
+            />
+          </Reveal>
 
-          <ul className="grid gap-5 md:grid-cols-3">
+          <RevealGroup className="grid gap-5 md:grid-cols-3">
             {featured.map((project) => (
               <li key={project.slug}>
-                <Card interactive className="flex h-full flex-col overflow-hidden">
+                <Card interactive className="group flex h-full flex-col overflow-hidden">
                   <ProjectVisual
                     code={project.code}
                     area={areas.find((item) => item.slug === project.thematicAreas[0])}
@@ -211,27 +244,29 @@ export default async function HomePageRoute() {
                 </Card>
               </li>
             ))}
-          </ul>
+          </RevealGroup>
         </Container>
       </Section>
 
       {/* --------------------------------------------------------------- news */}
       <Section tone="sunken">
         <Container>
-          <SectionHeading
-            eyebrow="Newsroom"
-            title="Latest news and events"
-            action={
-              <ButtonLink href="/news" variant="outline">
-                All news
-              </ButtonLink>
-            }
-          />
+          <Reveal>
+            <SectionHeading
+              eyebrow="Newsroom"
+              title="Latest news and events"
+              action={
+                <ButtonLink href="/news" variant="outline">
+                  All news
+                </ButtonLink>
+              }
+            />
+          </Reveal>
 
-          <ul className="grid gap-5 md:grid-cols-3">
+          <RevealGroup className="grid gap-5 md:grid-cols-3">
             {latest.map((article) => (
               <li key={article.slug}>
-                <Card interactive className="flex h-full flex-col overflow-hidden">
+                <Card interactive className="group flex h-full flex-col overflow-hidden">
                   <img
                     src={mediaUrl(article.image)}
                     alt=""
@@ -260,25 +295,27 @@ export default async function HomePageRoute() {
                 </Card>
               </li>
             ))}
-          </ul>
+          </RevealGroup>
         </Container>
       </Section>
 
       {/* ------------------------------------------------------- member states */}
       <Section>
         <Container>
-          <SectionHeading
-            eyebrow="Governance"
-            title="Ten member states"
-            lead={home.memberStatesIntro}
-            action={
-              <ButtonLink href="/about/governance" variant="outline">
-                How ISTC is governed
-              </ButtonLink>
-            }
-          />
+          <Reveal>
+            <SectionHeading
+              eyebrow="Governance"
+              title="Ten member states"
+              lead={home.memberStatesIntro}
+              action={
+                <ButtonLink href="/about/governance" variant="outline">
+                  How ISTC is governed
+                </ButtonLink>
+              }
+            />
+          </Reveal>
 
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          <RevealGroup className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             {members.map((member) => (
               <li
                 key={member.country}
@@ -293,25 +330,27 @@ export default async function HomePageRoute() {
                 <span className="text-[14px] font-medium">{member.country}</span>
               </li>
             ))}
-          </ul>
+          </RevealGroup>
         </Container>
       </Section>
 
       {/* ----------------------------------------------------------- partners */}
       <Section tone="sunken">
         <Container>
-          <SectionHeading
-            eyebrow="Partners"
-            title="Who we deliver with"
-            lead="Government agencies, research universities and specialist centres."
-            action={
-              <ButtonLink href="/about/partners" variant="outline">
-                All partners
-              </ButtonLink>
-            }
-          />
+          <Reveal>
+            <SectionHeading
+              eyebrow="Partners"
+              title="Who we deliver with"
+              lead="Government agencies, research universities and specialist centres."
+              action={
+                <ButtonLink href="/about/partners" variant="outline">
+                  All partners
+                </ButtonLink>
+              }
+            />
+          </Reveal>
 
-          <ul className="grid gap-5 md:grid-cols-3">
+          <RevealGroup className="grid gap-5 md:grid-cols-3">
             {partners.map((partner) => (
               <li key={partner.slug}>
                 <Card className="flex h-full flex-col p-6">
@@ -330,7 +369,7 @@ export default async function HomePageRoute() {
                 </Card>
               </li>
             ))}
-          </ul>
+          </RevealGroup>
         </Container>
       </Section>
 
