@@ -1,0 +1,62 @@
+{
+  "kind": "collectionType",
+  "collectionName": "committee_members",
+  "info": {
+    "singularName": "committee-member",
+    "pluralName": "committee-members",
+    "displayName": "Committee member"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "slug": {
+      "type": "uid",
+      "targetField": "name"
+    },
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "body": {
+      "type": "enumeration",
+      "enum": [
+        "governing-board",
+        "scientific-advisory-committee"
+      ],
+      "default": "scientific-advisory-committee"
+    },
+    "role": {
+      "type": "string"
+    },
+    "position": {
+      "type": "text"
+    },
+    "expertise": {
+      "type": "json"
+    },
+    "basedIn": {
+      "type": "string"
+    },
+    "memberSince": {
+      "type": "string"
+    },
+    "photo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "biography": {
+      "type": "text"
+    },
+    "currentPosition": {
+      "type": "json"
+    },
+    "timeline": {
+      "type": "json"
+    }
+  }
+}

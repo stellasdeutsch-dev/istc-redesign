@@ -1,0 +1,24 @@
+{
+  "kind": "singleType",
+  "collectionName": "navigations",
+  "info": {
+    "singularName": "navigation",
+    "pluralName": "navigations",
+    "displayName": "Navigation"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "primary": {
+      "type": "json"
+    },
+    "utility": {
+      "type": "json"
+    },
+    "footerColumns": {
+      "type": "json"
+    }
+  }
+}

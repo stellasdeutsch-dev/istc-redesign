@@ -1,0 +1,92 @@
+{
+  "kind": "collectionType",
+  "collectionName": "projects",
+  "info": {
+    "singularName": "project",
+    "pluralName": "projects",
+    "displayName": "Project"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "slug": {
+      "type": "uid",
+      "targetField": "title"
+    },
+    "code": {
+      "type": "string",
+      "required": true
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "summary": {
+      "type": "text"
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": [
+        "open",
+        "closed"
+      ],
+      "default": "open"
+    },
+    "thematicAreas": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::thematic-area.thematic-area"
+    },
+    "countries": {
+      "type": "json"
+    },
+    "leadCountry": {
+      "type": "string"
+    },
+    "budget": {
+      "type": "string"
+    },
+    "startDate": {
+      "type": "date"
+    },
+    "endDate": {
+      "type": "date"
+    },
+    "updatedOn": {
+      "type": "date"
+    },
+    "contributingPartners": {
+      "type": "json"
+    },
+    "associatePartners": {
+      "type": "json"
+    },
+    "implementingPartner": {
+      "type": "string"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "executiveSummary": {
+      "type": "text"
+    },
+    "objectives": {
+      "type": "text"
+    },
+    "expectedResults": {
+      "type": "text"
+    },
+    "activities": {
+      "type": "json"
+    },
+    "testimonials": {
+      "type": "json"
+    }
+  }
+}

@@ -1,0 +1,404 @@
+{
+  "data": [
+    {
+      "id": 1,
+      "documentId": "pr-1",
+      "slug": "water-purification-innovation",
+      "code": "GE-2506",
+      "title": "Water Purification Innovation",
+      "summary": "Scientific substantiation of the possibility of creating new bactericidal zeolite filter materials for purification and decontamination of water from various sources.",
+      "status": "open",
+      "thematicAreas": [
+        "environment-energy",
+        "cbrn-security"
+      ],
+      "countries": [
+        "Georgia",
+        "Armenia",
+        "Kazakhstan"
+      ],
+      "leadCountry": "Georgia",
+      "budget": "$1,250,000",
+      "startDate": "2023-11-12",
+      "endDate": "2026-11-13",
+      "updatedOn": "2026-03-04",
+      "contributingPartners": [
+        "DOE",
+        "NIH",
+        "Expertise France"
+      ],
+      "associatePartners": [
+        "European Union"
+      ],
+      "implementingPartner": "NAS KR",
+      "image": {
+        "id": 501,
+        "url": "/img/projects/ge-2506.png",
+        "alternativeText": "Water Purification Innovation project imagery"
+      },
+      "executiveSummary": "The project strengthens water monitoring and laboratory capacities across Central Asia and the Caucasus, targeting contamination risks in shared water sources. It combines new filter materials research with the laboratory capability needed to verify results locally.",
+      "objectives": "Nuclear legacy sites and industrial run-off in the region pose ongoing contamination risks to shared rivers. The project establishes regional monitoring capacity and strengthens laboratory capabilities across three countries, so that contamination is detected where it happens rather than months later.",
+      "expectedResults": "Four workshops delivered, 60 specialists trained, three monitoring systems installed and one methodology guide published, alongside a validated zeolite filter material specification ready for pilot deployment.",
+      "activities": [
+        {
+          "type": "Training workshop",
+          "tone": "violet",
+          "rationale": "Addresses the lack of certified laboratory staff for regional water quality assessment.",
+          "contribution": "Will certify 20 local technicians in advanced radiological and chemical safety protocols."
+        },
+        {
+          "type": "Field mission",
+          "tone": "navy",
+          "rationale": "Addresses critical data gaps regarding seasonal chemical contamination in rural water bodies.",
+          "contribution": "Will collect over 50 surface water samples to establish a baseline for the new filtration infrastructure."
+        },
+        {
+          "type": "Guideline development",
+          "tone": "amber",
+          "rationale": "Addresses the absence of unified monitoring standards among cross-border water management teams.",
+          "contribution": "Will deliver a standardised operational manual for real-time water toxicity tracking."
+        }
+      ],
+      "testimonials": [
+        {
+          "name": "Mr. Sargis Hayotsyan",
+          "role": "Director",
+          "organisation": "Organisation to be provided",
+          "quote": "The new zeolite-based filtration materials provided under this project have fundamentally changed our community's access to clean water. The laboratory support allowed us to conduct precise testing that wasn't possible before."
+        },
+        {
+          "name": "Prof. Elena Ivanova",
+          "role": "Director",
+          "organisation": "Organisation to be provided",
+          "quote": "Thanks to the modern equipment and intensive training sessions provided by ISTC, our capacity to detect and diagnose high-consequence pathogens has increased tenfold. This is a massive step forward for regional safety."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "documentId": "pr-2",
+      "slug": "advanced-pathogen-diagnosis",
+      "code": "KZ-2401",
+      "title": "Advanced Pathogen Diagnosis",
+      "summary": "Strengthening laboratory capacities for the diagnosis of high-consequence pathogens and implementing biosafety protocols across national reference laboratories.",
+      "status": "open",
+      "thematicAreas": [
+        "cbrn-security",
+        "science-research"
+      ],
+      "countries": [
+        "Kazakhstan",
+        "Kyrgyzstan",
+        "Tajikistan"
+      ],
+      "leadCountry": "Kazakhstan",
+      "budget": "$980,000",
+      "startDate": "2024-02-01",
+      "endDate": "2027-08-31",
+      "updatedOn": "2026-02-18",
+      "contributingPartners": [
+        "NIH",
+        "Expertise France"
+      ],
+      "associatePartners": [
+        "European Union"
+      ],
+      "implementingPartner": "National Center for Biotechnology",
+      "image": {
+        "id": 502,
+        "url": "/img/projects/kz-2401.png",
+        "alternativeText": "Advanced Pathogen Diagnosis project imagery"
+      },
+      "executiveSummary": "The project raises diagnostic capability for high-consequence pathogens in three national reference laboratories, pairing equipment delivery with the biosafety practice needed to operate it responsibly.",
+      "objectives": "Regional laboratories can identify common pathogens but lack the containment practice and confirmatory methods for high-consequence agents. The project closes that gap through equipment, protocol development and supervised proficiency testing.",
+      "expectedResults": "Three laboratories upgraded to a verified biosafety standard, 45 staff trained, and a shared regional protocol for confirmatory diagnosis published.",
+      "activities": [
+        {
+          "type": "Laboratory upgrade",
+          "tone": "navy",
+          "rationale": "Existing containment equipment does not meet the standard required for high-consequence agents.",
+          "contribution": "Will deliver and commission containment equipment in three reference laboratories."
+        },
+        {
+          "type": "Proficiency testing",
+          "tone": "violet",
+          "rationale": "No shared benchmark exists for confirmatory diagnosis across the three countries.",
+          "contribution": "Will run two supervised proficiency rounds and publish comparative results."
+        }
+      ],
+      "testimonials": []
+    },
+    {
+      "id": 3,
+      "documentId": "pr-3",
+      "slug": "real-time-radiation-monitoring",
+      "code": "AM-2308",
+      "title": "Real-time Radiation Monitoring",
+      "summary": "Modernisation of real-time radiation monitoring systems to enhance the security of border areas and improve early warning for neighbouring communities.",
+      "status": "open",
+      "thematicAreas": [
+        "cbrn-security",
+        "risk-response"
+      ],
+      "countries": [
+        "Armenia",
+        "Georgia"
+      ],
+      "leadCountry": "Armenia",
+      "budget": "$740,000",
+      "startDate": "2023-10-12",
+      "endDate": "2027-04-30",
+      "updatedOn": "2026-01-22",
+      "contributingPartners": [
+        "DOE"
+      ],
+      "associatePartners": [
+        "European Union"
+      ],
+      "implementingPartner": "National Academy of Sciences",
+      "image": {
+        "id": 503,
+        "url": "/img/projects/am-2308.png",
+        "alternativeText": "Real-time Radiation Monitoring project imagery"
+      },
+      "executiveSummary": "",
+      "objectives": "",
+      "expectedResults": "",
+      "activities": [],
+      "testimonials": []
+    },
+    {
+      "id": 4,
+      "documentId": "pr-4",
+      "slug": "seismic-early-warning-network",
+      "code": "KG-2502",
+      "title": "Seismic Early Warning Network",
+      "summary": "Deploying a shared seismic sensor network and a common alerting protocol across mountainous districts with limited emergency coverage.",
+      "status": "open",
+      "thematicAreas": [
+        "risk-response"
+      ],
+      "countries": [
+        "Kyrgyzstan",
+        "Tajikistan"
+      ],
+      "leadCountry": "Kyrgyzstan",
+      "budget": "$1,050,000",
+      "startDate": "2025-01-15",
+      "endDate": "2027-12-31",
+      "updatedOn": "2026-03-01",
+      "contributingPartners": [
+        "Expertise France"
+      ],
+      "associatePartners": [
+        "European Union"
+      ],
+      "implementingPartner": "Institute of Seismology",
+      "image": {
+        "id": 504,
+        "url": "/img/projects/card-am2308.png",
+        "alternativeText": "Seismic Early Warning Network project imagery"
+      },
+      "executiveSummary": "",
+      "objectives": "",
+      "expectedResults": "",
+      "activities": [],
+      "testimonials": []
+    },
+    {
+      "id": 5,
+      "documentId": "pr-5",
+      "slug": "uranium-legacy-site-remediation",
+      "code": "TJ-2405",
+      "title": "Uranium Legacy Site Remediation",
+      "summary": "Characterising abandoned uranium tailing sites and designing a remediation sequence that communities and regulators can agree on.",
+      "status": "open",
+      "thematicAreas": [
+        "environment-energy",
+        "cbrn-security"
+      ],
+      "countries": [
+        "Tajikistan",
+        "Kyrgyzstan"
+      ],
+      "leadCountry": "Tajikistan",
+      "budget": "$1,600,000",
+      "startDate": "2024-06-01",
+      "endDate": "2027-05-31",
+      "updatedOn": "2026-02-09",
+      "contributingPartners": [
+        "DOE",
+        "NIH"
+      ],
+      "associatePartners": [
+        "European Union"
+      ],
+      "implementingPartner": "Agency for Nuclear and Radiation Safety",
+      "image": {
+        "id": 505,
+        "url": "/img/projects/card-ge2506.png",
+        "alternativeText": "Uranium Legacy Site Remediation project imagery"
+      },
+      "executiveSummary": "",
+      "objectives": "",
+      "expectedResults": "",
+      "activities": [],
+      "testimonials": []
+    },
+    {
+      "id": 6,
+      "documentId": "pr-6",
+      "slug": "solar-storage-for-remote-clinics",
+      "code": "KZ-2312",
+      "title": "Solar Storage for Remote Clinics",
+      "summary": "Testing hybrid solar and storage configurations that keep cold chains running in clinics with unreliable grid supply.",
+      "status": "closed",
+      "thematicAreas": [
+        "environment-energy",
+        "science-research"
+      ],
+      "countries": [
+        "Kazakhstan"
+      ],
+      "leadCountry": "Kazakhstan",
+      "budget": "$430,000",
+      "startDate": "2023-09-01",
+      "endDate": "2025-12-31",
+      "updatedOn": "2025-12-20",
+      "contributingPartners": [
+        "Expertise France"
+      ],
+      "associatePartners": [],
+      "implementingPartner": "Kazakh-French Geo-Energies Center",
+      "image": {
+        "id": 506,
+        "url": "/img/projects/card-kz2401.png",
+        "alternativeText": "Solar Storage for Remote Clinics project imagery"
+      },
+      "executiveSummary": "",
+      "objectives": "",
+      "expectedResults": "",
+      "activities": [],
+      "testimonials": []
+    },
+    {
+      "id": 7,
+      "documentId": "pr-7",
+      "slug": "border-radiation-detection-training",
+      "code": "GE-2402",
+      "title": "Border Radiation Detection Training",
+      "summary": "A train-the-trainer programme that leaves each border service able to run its own detection refresher courses.",
+      "status": "open",
+      "thematicAreas": [
+        "cbrn-security"
+      ],
+      "countries": [
+        "Georgia",
+        "Armenia",
+        "Kazakhstan"
+      ],
+      "leadCountry": "Georgia",
+      "budget": "$310,000",
+      "startDate": "2024-03-01",
+      "endDate": "2027-02-28",
+      "updatedOn": "2026-01-15",
+      "contributingPartners": [
+        "DOE"
+      ],
+      "associatePartners": [],
+      "implementingPartner": "Revenue Service Training Centre",
+      "image": {
+        "id": 507,
+        "url": "/img/projects/ge-2506.png",
+        "alternativeText": "Border Radiation Detection Training project imagery"
+      },
+      "executiveSummary": "",
+      "objectives": "",
+      "expectedResults": "",
+      "activities": [],
+      "testimonials": []
+    },
+    {
+      "id": 8,
+      "documentId": "pr-8",
+      "slug": "regional-research-mobility-scheme",
+      "code": "EU-2501",
+      "title": "Regional Research Mobility Scheme",
+      "summary": "Funding short placements that connect early-career scientists in the region with European research infrastructure.",
+      "status": "open",
+      "thematicAreas": [
+        "science-research"
+      ],
+      "countries": [
+        "Armenia",
+        "Georgia",
+        "Kazakhstan",
+        "Kyrgyzstan",
+        "Tajikistan"
+      ],
+      "leadCountry": "European Union",
+      "budget": "$620,000",
+      "startDate": "2025-04-01",
+      "endDate": "2028-03-31",
+      "updatedOn": "2026-03-02",
+      "contributingPartners": [
+        "Expertise France"
+      ],
+      "associatePartners": [
+        "European Union"
+      ],
+      "implementingPartner": "ISTC Secretariat",
+      "image": {
+        "id": 508,
+        "url": "/img/projects/card-kz2401.png",
+        "alternativeText": "Regional Research Mobility Scheme project imagery"
+      },
+      "executiveSummary": "",
+      "objectives": "",
+      "expectedResults": "",
+      "activities": [],
+      "testimonials": []
+    },
+    {
+      "id": 9,
+      "documentId": "pr-9",
+      "slug": "industrial-waste-inventory",
+      "code": "AM-2210",
+      "title": "Industrial Waste Inventory",
+      "summary": "Building the first shared inventory of hazardous industrial waste sites, with a risk score that regulators can act on.",
+      "status": "closed",
+      "thematicAreas": [
+        "risk-response",
+        "environment-energy"
+      ],
+      "countries": [
+        "Armenia"
+      ],
+      "leadCountry": "Armenia",
+      "budget": "$275,000",
+      "startDate": "2022-10-01",
+      "endDate": "2025-09-30",
+      "updatedOn": "2025-10-14",
+      "contributingPartners": [
+        "NIH"
+      ],
+      "associatePartners": [],
+      "implementingPartner": "Ministry of Environment",
+      "image": {
+        "id": 509,
+        "url": "/img/projects/card-am2308.png",
+        "alternativeText": "Industrial Waste Inventory project imagery"
+      },
+      "executiveSummary": "",
+      "objectives": "",
+      "expectedResults": "",
+      "activities": [],
+      "testimonials": []
+    }
+  ],
+  "meta": {
+    "pagination": {
+      "total": 9
+    }
+  }
+}
