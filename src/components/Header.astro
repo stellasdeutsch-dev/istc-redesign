@@ -1,0 +1,63 @@
+---
+import { NAV, url, BASE } from '../lib/site';
+interface Props { current: string }
+const { current } = Astro.props;
+const norm = (p: string) => p.replace(/\/$/, '') || '/';
+const cur = norm(current);
+const active = (n: (typeof NAV)[number]) => cur === norm(n.href) || (n.children || []).some(c => cur === norm(c.href) || cur.startsWith(norm(c.href) + '/')) || cur.startsWith(norm(n.href) + '/');
+---
+<header class="site-header">
+  <div class="container bar">
+    <a class="brand" href={url('/')} aria-label="ISTC home"><img src={`${BASE}/brand/logo-white.png`} alt="ISTC — International Science and Technology Center" width="156" height="44" /></a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        {NAV.map(n => (
+          <li class="nav-item">
+            {n.children && n.children.length > 1 ? (
+              <>
+                <a class="nav-link" href={url(n.href)} aria-current={active(n) ? 'page' : undefined} aria-haspopup="true">{n.label}<svg class="icon"><use href="#i-chevron" /></svg></a>
+                <div class="mega">
+                  <div class="container mega-in">
+                    <div class="mega-photo">{n.photo && <img src={`${BASE}${n.photo}`} alt="" loading="lazy" width="300" height="188" />}</div>
+                    <div>
+                      <p class="mega-title">{n.label}</p>
+                      {n.blurb && <p class="mega-blurb">{n.blurb}</p>}
+                      <ul class="mega-links">
+                        {n.children.map(c => <li><a href={url(c.href)}><svg class="icon"><use href={`#i-${c.icon}`} /></svg>{c.label}</a></li>)}
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </>
+            ) : (
+              <a class="nav-link" href={url(n.href)} aria-current={active(n) ? 'page' : undefined}>{n.label}</a>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="header-tools">
+      <button class="icon-btn" type="button" data-open-search aria-label="Search"><svg class="icon"><use href="#i-search" /></svg></button>
+      <button class="icon-btn menu-btn" type="button" data-open-menu aria-label="Menu" aria-expanded="false" aria-controls="drawer"><svg class="icon"><use href="#i-menu" /></svg></button>
+    </div>
+  </div>
+</header>
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-scrim" data-close-menu></div>
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="drawer-top">
+      <a class="brand" href={url('/')} aria-label="ISTC home"><img src={`${BASE}/brand/logo-white.png`} alt="" width="134" height="38" /></a>
+      <button class="icon-btn" type="button" data-close-menu aria-label="Close"><svg class="icon"><use href="#i-close" /></svg></button>
+    </div>
+    <nav aria-label="Main">
+      {NAV.map(n => n.children && n.children.length > 1 ? (
+        <details open={active(n)}>
+          <summary>{n.label}<svg class="icon"><use href="#i-chevron" /></svg></summary>
+          <ul>{n.children.map(c => <li><a href={url(c.href)} aria-current={cur === norm(c.href) ? 'page' : undefined}><svg class="icon"><use href={`#i-${c.icon}`} /></svg>{c.label}</a></li>)}</ul>
+        </details>
+      ) : (
+        <a class="d-link" href={url(n.href)}>{n.label}</a>
+      ))}
+    </nav>
+  </div>
+</div>

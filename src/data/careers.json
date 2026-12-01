@@ -1,0 +1,66 @@
+[
+ {
+  "path": "/calls/careers/senior-grid-monitoring-systems-officer",
+  "slug": "senior-grid-monitoring-systems-officer",
+  "title": "Senior Grid Monitoring Systems Officer",
+  "facts": [
+   {
+    "label": "Place of work",
+    "value": "Almaty, Kazakhstan"
+   },
+   {
+    "label": "Eligibility",
+    "value": "Master’s degree in engineering or computer science"
+   },
+   {
+    "label": "Work experience",
+    "value": "At least 8 years"
+   },
+   {
+    "label": "Schedule",
+    "value": "Full-time, 2-year contract, renewable"
+   },
+   {
+    "label": "Working hours",
+    "value": "8 h/day"
+   },
+   {
+    "label": "Application deadline",
+    "value": "15 December 2026"
+   }
+  ],
+  "html": "<section><h3>Purpose</h3><p>Run the monitoring platform of a regional power network.</p></section><section><h3>Duties</h3><ul>\n<li>Administer servers</li>\n<li>Lead a migration to new management software</li>\n<li>Supervise suppliers</li>\n</ul></section><section><h3>Requirements</h3><p>English and Russian, experience of supplier management</p></section><p>Send your CV and a cover letter to the contact below.</p><p><a href=\"mailto:test.contact@example.org\">Apply by email</a></p>"
+ },
+ {
+  "path": "/calls/careers/site-logistics-assistant",
+  "slug": "site-logistics-assistant",
+  "title": "Site Logistics Assistant",
+  "facts": [
+   {
+    "label": "Place of work",
+    "value": "Astana, Kazakhstan"
+   },
+   {
+    "label": "Eligibility",
+    "value": "Bachelor’s degree, or recent graduate"
+   },
+   {
+    "label": "Work experience",
+    "value": "At least 1 year"
+   },
+   {
+    "label": "Schedule",
+    "value": "Full-time, fixed term"
+   },
+   {
+    "label": "Working hours",
+    "value": "8 h/day"
+   },
+   {
+    "label": "Application deadline",
+    "value": "17 December 2026"
+   }
+  ],
+  "html": "<section><h3>Purpose</h3><p>Support the supply cycle of building sites: purchase requests, quotations and supplier comparison.</p></section><section><h3>Duties</h3><ul>\n<li>Prepare purchase requests</li>\n<li>Compare supplier quotations</li>\n<li>Keep delivery and equipment records</li>\n</ul></section><section><h3>Requirements</h3><p>Good English, Excel, rigorous record keeping.</p></section><p>Send your CV and a cover letter to the contact below.</p><p><a href=\"mailto:test.contact@example.org\">Apply by email</a></p>"
+ }
+]

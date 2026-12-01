@@ -1,0 +1,143 @@
+---
+import '@fontsource-variable/roboto/wght.css';
+import fontLatin from '@fontsource-variable/roboto/files/roboto-latin-wght-normal.woff2?url';
+import '../styles/global.css';
+import IconSprite from '../components/IconSprite.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { BASE, url } from '../lib/site';
+
+interface Props { title: string; description?: string; image?: string | null; search?: boolean; type?: string }
+const { title, description = 'International Science and Technology Center. Partnering for Global Peace and Security.', image, search = true, type = 'Page' } = Astro.props;
+const current = Astro.url.pathname.replace(BASE, '') || '/';
+const fullTitle = /ISTC/.test(title) || title.length > 56 ? title : `${title} | ISTC`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const og = new URL(BASE + (image || '/media/Mix_CBRN_2880_x_1600_px_c311a4e630.png'), Astro.site).href;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preload" href={fontLatin} as="font" type="font/woff2" crossorigin />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={og} />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonical} />
+  <link rel="canonical" href={canonical} />
+  <meta name="theme-color" content="#253f62" />
+  <link rel="icon" type="image/png" href={`${BASE}/brand/favicon.png`} />
+  <script is:inline>document.documentElement.classList.add('js');</script>
+</head>
+<body data-base={BASE}>
+  <IconSprite />
+  <a class="skip" href="#main">Skip to content</a>
+  <Header current={current} />
+  <main id="main" data-pagefind-body={search ? '' : undefined} data-pagefind-meta={search ? `type:${type}` : undefined}>
+    <slot />
+  </main>
+  <Footer />
+
+  <dialog class="search-dialog" id="search" aria-label="Search">
+    <form class="sd-form" role="search" onsubmit="return false">
+      <svg class="icon"><use href="#i-search" /></svg>
+      <label class="sr-only" for="sd-q">Search</label>
+      <input id="sd-q" type="search" placeholder="Search" autocomplete="off" spellcheck="false" />
+      <button class="icon-btn" type="button" data-close-search aria-label="Close"><svg class="icon"><use href="#i-close" /></svg></button>
+    </form>
+    <div class="sd-results" aria-live="polite"></div>
+  </dialog>
+
+  <script>
+    // Menu sheet: opens from the right, closes with the close icon, the scrim, Escape or a swipe to the right
+    const drawer = document.getElementById('drawer')!;
+    const panel = drawer.querySelector<HTMLElement>('.drawer-panel')!;
+    const openBtn = document.querySelector<HTMLButtonElement>('[data-open-menu]');
+    const setMenu = (open: boolean) => {
+      drawer.classList.toggle('open', open); drawer.setAttribute('aria-hidden', String(!open));
+      openBtn?.setAttribute('aria-expanded', String(open));
+      document.documentElement.style.overflow = open ? 'hidden' : '';
+      if (open) panel.querySelector<HTMLElement>('[data-close-menu]')?.focus(); else openBtn?.focus();
+    };
+    openBtn?.addEventListener('click', () => setMenu(true));
+    drawer.querySelectorAll('[data-close-menu]').forEach(b => b.addEventListener('click', () => setMenu(false)));
+    addEventListener('keydown', e => { if (e.key === 'Escape' && drawer.classList.contains('open')) setMenu(false); });
+    let x0 = 0, dx = 0, dragging = false;
+    panel.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; dx = 0; dragging = true; panel.style.transition = 'none'; }, { passive: true });
+    panel.addEventListener('touchmove', e => { if (!dragging) return; dx = Math.max(0, e.touches[0].clientX - x0); panel.style.transform = `translateX(${dx}px)`; }, { passive: true });
+    panel.addEventListener('touchend', () => { dragging = false; panel.style.transition = ''; panel.style.transform = ''; if (dx > panel.offsetWidth * 0.35) setMenu(false); });
+
+    // Search: Pagefind index built into the site (no requests leave the site). Open with the icon or "/".
+    const dlg = document.getElementById('search') as HTMLDialogElement;
+    const q = document.getElementById('sd-q') as HTMLInputElement;
+    const out = dlg.querySelector('.sd-results')!;
+    const base = document.body.dataset.base || '';
+    let pf: any = null;
+    const openSearch = async () => {
+      dlg.showModal(); q.focus();
+      if (!pf) { try { pf = await import(/* @vite-ignore */ `${base}/pagefind/pagefind.js`); pf.init(); } catch { out.innerHTML = '<p class="sd-empty">Search is available on the published site.</p>'; } }
+    };
+    document.querySelectorAll('[data-open-search]').forEach(b => b.addEventListener('click', openSearch));
+    dlg.querySelector('[data-close-search]')!.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+    addEventListener('keydown', e => { const t = e.target as HTMLElement; if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(t.tagName) && !dlg.open) { e.preventDefault(); openSearch(); } });
+    let timer: number | undefined;
+    q.addEventListener('input', () => {
+      clearTimeout(timer);
+      timer = window.setTimeout(async () => {
+        if (!pf) return;
+        const term = q.value.trim();
+        if (!term) { out.innerHTML = ''; return; }
+        const r = await pf.search(term);
+        const items = await Promise.all(r.results.slice(0, 12).map((x: any) => x.data()));
+        out.innerHTML = items.length ? items.map((d: any) => `<a href="${d.url}"><strong>${d.meta.title || ''}</strong><span>${d.excerpt}</span></a>`).join('') : '<p class="sd-empty">No results</p>';
+      }, 140);
+    });
+  </script>
+  <script>
+    // Motion: blocks below the fold rise in, big numbers count up. Off for reduced motion and automated browsers (tests, Figma export).
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.webdriver;
+    if (navigator.webdriver) document.documentElement.classList.add('still');
+    for (const img of document.querySelectorAll<HTMLImageElement>('main img')) {
+      if (img.complete || still) continue;
+      img.classList.add('lz-wait');
+      const done = () => { img.classList.add('lz-in'); img.classList.remove('lz-wait'); };
+      img.addEventListener('load', done, { once: true }); img.addEventListener('error', done, { once: true });
+    }
+    if (!still && 'IntersectionObserver' in window) {
+      const SEL = '.sec-head, .grid > *, .steps > *, .figures > *, .faq > *, .docs > *, .panel, .split > *, .chips-block, .flag-row > *, .domain';
+      const els = [...document.querySelectorAll<HTMLElement>(SEL)].filter(el => el.getBoundingClientRect().top > innerHeight * 0.92);
+      const io = new IntersectionObserver(entries => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          const el = e.target as HTMLElement;
+          el.classList.add('rv-in');
+          el.addEventListener('transitionend', () => { el.classList.remove('rv', 'rv-in'); el.style.transitionDelay = ''; }, { once: true });
+          io.unobserve(el);
+        }
+      }, { rootMargin: '0px 0px -8% 0px' });
+      for (const el of els) {
+        const i = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0;
+        el.style.transitionDelay = `${(i % 6) * 60}ms`;
+        el.classList.add('rv'); io.observe(el);
+      }
+      const co = new IntersectionObserver(entries => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          const el = e.target as HTMLElement; co.unobserve(el);
+          const final = el.textContent!.trim(); const n = parseInt(final.replace(/\D/g, ''), 10);
+          if (!n) continue;
+          el.setAttribute('aria-label', final);
+          const t0 = performance.now(); const dur = 1100;
+          const tick = (t: number) => { const k = Math.min(1, (t - t0) / dur); const v = Math.round(n * (1 - Math.pow(1 - k, 3))); el.textContent = final.replace(/\d[\d,]*/, v.toLocaleString('en')); if (k < 1) requestAnimationFrame(tick); else el.textContent = final; };
+          requestAnimationFrame(tick);
+        }
+      }, { threshold: 0.6 });
+      document.querySelectorAll<HTMLElement>('[data-count]').forEach(el => co.observe(el));
+    }
+  </script>
+</body>
+</html>

@@ -1,6 +1,11 @@
 node_modules/
-.next/
-out/
-next-env.d.ts
+dist/
+.astro/
+data/raw/
+public/_img/
 .DS_Store
-.env.local
+.env
+cms/node_modules/
+cms/.tmp/
+cms/dist/
+cms/.env

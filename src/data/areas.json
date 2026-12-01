@@ -1,0 +1,92 @@
+[
+ {
+  "slug": "chemical",
+  "title": "Chemical",
+  "path": "/projects/thematic-areas/chemical"
+ },
+ {
+  "slug": "biological",
+  "title": "Biological",
+  "path": "/projects/thematic-areas/biological"
+ },
+ {
+  "slug": "nuclear",
+  "title": "Nuclear",
+  "path": "/projects/thematic-areas/nuclear"
+ },
+ {
+  "slug": "radiological",
+  "title": "Radiological",
+  "path": "/projects/thematic-areas/radiological"
+ },
+ {
+  "slug": "cbrn-non-proliferation-export-control",
+  "title": "CBRN-Non-Proliferation Export Control",
+  "path": "/projects/thematic-areas/cbrn-non-proliferation-export-control"
+ },
+ {
+  "slug": "nuclear-forensics",
+  "title": "Nuclear Forensics",
+  "path": "/projects/thematic-areas/nuclear-forensics"
+ },
+ {
+  "slug": "border-security",
+  "title": "Border Security",
+  "path": "/projects/thematic-areas/border-security"
+ },
+ {
+  "slug": "research-development",
+  "title": "Research & Development",
+  "path": "/projects/thematic-areas/research-development"
+ },
+ {
+  "slug": "capacity-building",
+  "title": "Capacity Building",
+  "path": "/projects/thematic-areas/capacity-building"
+ },
+ {
+  "slug": "environment",
+  "title": "Environment",
+  "path": "/projects/thematic-areas/environment"
+ },
+ {
+  "slug": "water-safety-security",
+  "title": "Water Safety & Security",
+  "path": "/projects/thematic-areas/water-safety-security"
+ },
+ {
+  "slug": "energy",
+  "title": "Energy",
+  "path": "/projects/thematic-areas/energy"
+ },
+ {
+  "slug": "renewable-energy",
+  "title": "Renewable Energy",
+  "path": "/projects/thematic-areas/renewable-energy"
+ },
+ {
+  "slug": "critical-infrastructure",
+  "title": "Critical Infrastructure",
+  "path": "/projects/thematic-areas/critical-infrastructure"
+ },
+ {
+  "slug": "disaster-risk-management",
+  "title": "Disaster Risk Management",
+  "path": "/projects/thematic-areas/disaster-risk-management"
+ },
+ {
+  "slug": "emergency-response",
+  "title": "Emergency Response",
+  "path": "/projects/thematic-areas/emergency-response"
+ },
+ {
+  "slug": "waste-management",
+  "title": "Waste Management",
+  "path": "/projects/thematic-areas/waste-management"
+ },
+ {
+  "slug": "seismic-monitoring",
+  "title": "Seismic Monitoring",
+  "path": "/projects/thematic-areas/seismic-monitoring"
+ }
+]
