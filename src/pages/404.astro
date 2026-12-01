@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/site';
+---
+<Base title="Page not found" search={false}>
+  <section class="page-hero"><div class="wrap"><h1>Page not found</h1><div class="actions" style="display:flex;gap:12px;margin-top:28px;flex-wrap:wrap"><a class="btn btn-white" href={url('/')}>Home<svg class="icon"><use href="#i-arrow" /></svg></a><a class="btn btn-line" href={url('/projects')}>Projects</a></div></div></section>
+</Base>

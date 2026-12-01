@@ -1,43 +1,29 @@
 ---
 import { NAV, url, BASE } from '../lib/site';
-interface Props { current: string }
-const { current } = Astro.props;
+interface Props { current: string; over?: boolean }
+const { current, over = false } = Astro.props;
 const norm = (p: string) => p.replace(/\/$/, '') || '/';
 const cur = norm(current);
-const active = (n: (typeof NAV)[number]) => cur === norm(n.href) || (n.children || []).some(c => cur === norm(c.href) || cur.startsWith(norm(c.href) + '/')) || cur.startsWith(norm(n.href) + '/');
+const inSection = (n: (typeof NAV)[number]) => [n.href, ...(n.children || []).map(c => c.href)].some(h => cur === norm(h) || cur.startsWith(norm(h) + '/'));
 ---
-<header class="site-header">
-  <div class="container bar">
-    <a class="brand" href={url('/')} aria-label="ISTC home"><img src={`${BASE}/brand/logo-white.png`} alt="ISTC — International Science and Technology Center" width="156" height="44" /></a>
+<header class:list={['site-header', { over }]} data-header>
+  <div class="wrap bar">
+    <a class="brand" href={url('/')} aria-label="ISTC home"><img src={`${BASE}/brand/logo-white.png`} alt="ISTC — International Science and Technology Center" width="170" height="48" /></a>
     <nav class="nav" aria-label="Main">
       <ul>
         {NAV.map(n => (
           <li class="nav-item">
-            {n.children && n.children.length > 1 ? (
-              <>
-                <a class="nav-link" href={url(n.href)} aria-current={active(n) ? 'page' : undefined} aria-haspopup="true">{n.label}<svg class="icon"><use href="#i-chevron" /></svg></a>
-                <div class="mega">
-                  <div class="container mega-in">
-                    <div class="mega-photo">{n.photo && <img src={`${BASE}${n.photo}`} alt="" loading="lazy" width="300" height="188" />}</div>
-                    <div>
-                      <p class="mega-title">{n.label}</p>
-                      {n.blurb && <p class="mega-blurb">{n.blurb}</p>}
-                      <ul class="mega-links">
-                        {n.children.map(c => <li><a href={url(c.href)}><svg class="icon"><use href={`#i-${c.icon}`} /></svg>{c.label}</a></li>)}
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              </>
-            ) : (
-              <a class="nav-link" href={url(n.href)} aria-current={active(n) ? 'page' : undefined}>{n.label}</a>
+            <a class="nav-link" href={url(n.href)} aria-current={inSection(n) ? 'page' : undefined}>{n.label}{n.children && <svg class="icon"><use href="#i-chevron" /></svg>}</a>
+            {n.children && (
+              <div class="drop"><ul>{n.children.map(c => <li><a href={url(c.href)} aria-current={cur === norm(c.href) ? 'page' : undefined}><svg class="icon"><use href={`#i-${c.icon}`} /></svg>{c.label}</a></li>)}</ul></div>
             )}
           </li>
         ))}
       </ul>
     </nav>
-    <div class="header-tools">
+    <div class="tools">
       <button class="icon-btn" type="button" data-open-search aria-label="Search"><svg class="icon"><use href="#i-search" /></svg></button>
+      <a class="btn btn-or header-cta" href={url('/calls/apply-for-grants')}>Apply for Grants</a>
       <button class="icon-btn menu-btn" type="button" data-open-menu aria-label="Menu" aria-expanded="false" aria-controls="drawer"><svg class="icon"><use href="#i-menu" /></svg></button>
     </div>
   </div>
@@ -50,14 +36,13 @@ const active = (n: (typeof NAV)[number]) => cur === norm(n.href) || (n.children 
       <button class="icon-btn" type="button" data-close-menu aria-label="Close"><svg class="icon"><use href="#i-close" /></svg></button>
     </div>
     <nav aria-label="Main">
-      {NAV.map(n => n.children && n.children.length > 1 ? (
-        <details open={active(n)}>
+      {NAV.map(n => n.children ? (
+        <details open={inSection(n)}>
           <summary>{n.label}<svg class="icon"><use href="#i-chevron" /></svg></summary>
           <ul>{n.children.map(c => <li><a href={url(c.href)} aria-current={cur === norm(c.href) ? 'page' : undefined}><svg class="icon"><use href={`#i-${c.icon}`} /></svg>{c.label}</a></li>)}</ul>
         </details>
-      ) : (
-        <a class="d-link" href={url(n.href)}>{n.label}</a>
-      ))}
+      ) : <a class="d-link" href={url(n.href)}>{n.label}</a>)}
+      <a class="btn btn-or" href={url('/calls/apply-for-grants')}>Apply for Grants</a>
     </nav>
   </div>
 </div>

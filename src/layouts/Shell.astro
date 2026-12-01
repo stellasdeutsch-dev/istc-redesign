@@ -1,0 +1,21 @@
+---
+// Every inner page: header photo band with breadcrumbs, title and lead, then the section tabs.
+import Base from './Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Tabs from '../components/Tabs.astro';
+import { BASE } from '../lib/site';
+import type { Page } from '../lib/data';
+interface Props { p?: Page; title?: string; lead?: string | null; image?: { src: string; alt: string } | null; crumbs?: { label: string; href: string | null }[]; tabs?: { label: string; href: string | null }[]; compact?: boolean; description?: string; type?: string; canonical?: string }
+const { p, compact = false, type, canonical } = Astro.props;
+const title = Astro.props.title ?? p?.hero.title ?? '';
+const lead = Astro.props.lead !== undefined ? Astro.props.lead : p?.hero.lead;
+const image = Astro.props.image !== undefined ? Astro.props.image : p?.hero.image;
+const crumbs = Astro.props.crumbs ?? p?.crumbs ?? [];
+const tabs = Astro.props.tabs ?? p?.subnav ?? [];
+const current = Astro.url.pathname.replace(BASE, '') || '/';
+---
+<Base title={p?.title || title} description={Astro.props.description || p?.description || lead || undefined} image={image?.src} type={type} canonical={canonical}>
+  <PageHero title={title} lead={lead} image={image} crumbs={crumbs} compact={compact}><slot name="hero" /></PageHero>
+  <Tabs items={tabs} current={current} />
+  <slot />
+</Base>

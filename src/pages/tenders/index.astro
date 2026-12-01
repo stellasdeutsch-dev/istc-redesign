@@ -1,0 +1,20 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import { page, $of, sp } from '../../lib/data';
+const p = page('/tenders');
+const $ = $of(p.sections.map(s => s.html).join(''));
+const msg = sp($('p').last().text());
+---
+<Shell p={p} type="Tenders">
+  <section class="sec">
+    <div class="wrap">
+      <div class="filters" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
+        <label class="field"><span class="sr-only">Status</span><select><option>Status</option><option>Open</option><option>Pending</option><option>Closed</option></select><svg class="icon chev"><use href="#i-chevron" /></svg></label>
+        <label class="field"><span class="sr-only">Type</span><select><option>Type</option><option>Goods</option><option>Services</option><option>Works</option><option>Consultancy</option></select><svg class="icon chev"><use href="#i-chevron" /></svg></label>
+        <label class="field"><span class="sr-only">Country</span><select><option>All countries</option></select><svg class="icon chev"><use href="#i-chevron" /></svg></label>
+        <label class="field"><span class="sr-only">Year</span><select><option>All years</option></select><svg class="icon chev"><use href="#i-chevron" /></svg></label>
+      </div>
+      <div class="empty"><svg class="icon"><use href="#i-tender" /></svg><p>{msg}</p></div>
+    </div>
+  </section>
+</Shell>

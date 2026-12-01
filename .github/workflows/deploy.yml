@@ -1,51 +1,32 @@
 name: Deploy to GitHub Pages
-
 on:
   push:
     branches: [main]
+    paths-ignore: ['cms/**', 'docs/**']
   workflow_dispatch:
-  # Rebuilt weekly so deadline countdowns ("closes in 6 days") stay accurate on
-  # a static export. A Strapi webhook can also trigger workflow_dispatch.
-  schedule:
-    - cron: "0 5 * * 1"
-
 permissions:
   contents: read
   pages: write
   id-token: write
-
 concurrency:
   group: pages
   cancel-in-progress: true
-
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-
       - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
-
       - run: npm ci
-
-      - name: Build static export
-        env:
-          NEXT_PUBLIC_BASE_PATH: /istc-redesign
-          # Set these as repository secrets to build from a live Strapi instance.
-          STRAPI_API_URL: ${{ secrets.STRAPI_API_URL }}
-          STRAPI_API_TOKEN: ${{ secrets.STRAPI_API_TOKEN }}
-        run: npm run build
-
-      - name: Disable Jekyll processing
-        run: touch out/.nojekyll
-
+      # the site builds from the JSON in src/data (extracted word for word from the original); the Strapi step comes later
+      - run: npm run build
+      - run: touch dist/.nojekyll
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: out
-
+          path: dist
   deploy:
     needs: build
     runs-on: ubuntu-latest

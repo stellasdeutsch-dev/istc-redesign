@@ -1,0 +1,22 @@
+---
+import Shell from '../../../layouts/Shell.astro';
+import NewsRows from '../../../components/NewsRows.astro';
+import { news, page, fixHtml } from '../../../lib/data';
+import { url } from '../../../lib/site';
+export function getStaticPaths() { return news.map(n => ({ params: { slug: n.slug }, props: { n } })); }
+const { n } = Astro.props;
+const room = page('/media/newsroom');
+const more = news.filter(x => x.slug !== n.slug).slice(0, 3);
+---
+<Shell title={n.title} lead={null} image={n.image || room.hero.image} compact crumbs={[{ label: 'Home', href: '/' }, { label: 'Media', href: '/media/newsroom' }, { label: 'Newsroom', href: '/media/newsroom' }, { label: n.title, href: null }]} type="News">
+  <section class="sec" style="padding-top:48px">
+    <div class="wrap">
+      <a class="more" href={url('/media/newsroom')} style="margin-bottom:24px"><svg class="icon"><use href="#i-arrow-left" /></svg>Newsroom</a>
+      <div class="split">
+        <div class="prose" set:html={fixHtml(n.html)} />
+        <aside class="aside panel"><dl class="facts"><div><svg class="icon"><use href="#i-calendar" /></svg><dt>Time:</dt><dd>{n.date}</dd></div></dl></aside>
+      </div>
+    </div>
+  </section>
+  <section class="sec paper"><div class="wrap"><div class="sec-head"><h2 class="sec-title">News &amp; events</h2><a class="more" href={url('/media/newsroom')}>View all news<svg class="icon"><use href="#i-arrow" /></svg></a></div><NewsRows items={more} /></div></section>
+</Shell>

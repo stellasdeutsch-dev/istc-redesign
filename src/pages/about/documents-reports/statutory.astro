@@ -1,0 +1,8 @@
+---
+import Shell from '../../../layouts/Shell.astro';
+import { page, $of, sp } from '../../../lib/data';
+const p = page('/about/documents-reports/statutory');
+---
+<Shell p={p} type="Documents">
+  <section class="sec"><div class="wrap"><div class="empty"><svg class="icon"><use href="#i-signed" /></svg><p>{sp($of(p.sections[0].html)('p').text())}</p></div></div></section>
+</Shell>

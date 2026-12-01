@@ -1,0 +1,15 @@
+---
+import Shell from '../../../layouts/Shell.astro';
+import ProjectList from '../../../components/ProjectList.astro';
+import { page, projects } from '../../../lib/data';
+import flags from '../../../data/flags.json';
+import { BASE } from '../../../lib/site';
+export function getStaticPaths() { const total = Math.ceil(projects.length / 24); return Array.from({ length: total - 1 }, (_, i) => ({ params: { n: String(i + 2) } })); }
+const n = Number(Astro.params.n);
+const p = page('/projects');
+const flagMap = Object.fromEntries(Object.entries(flags).map(([k, c]) => [k, `${BASE}/flags/${c}.svg`]));
+---
+<Shell p={p} title={p.hero.title} canonical={`/projects/page/${n}/`}>
+  <ProjectList pageNo={n} />
+  <script is:inline define:vars={{ flagMap }}>window.__flags = flagMap;</script>
+</Shell>

@@ -1,0 +1,13 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import ProjectList from '../../components/ProjectList.astro';
+import { page, flag } from '../../lib/data';
+import flags from '../../data/flags.json';
+import { BASE } from '../../lib/site';
+const p = page('/projects');
+const flagMap = Object.fromEntries(Object.entries(flags).map(([n, c]) => [n, `${BASE}/flags/${c}.svg`]));
+---
+<Shell p={p} type="Projects">
+  <ProjectList />
+  <script is:inline define:vars={{ flagMap }}>window.__flags = flagMap;</script>
+</Shell>

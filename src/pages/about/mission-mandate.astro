@@ -1,0 +1,68 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import { page, $of, sp, articles } from '../../lib/data';
+const p = page('/about/mission-mandate');
+const [purpose, mandate, goals] = p.sections.map(s => s.html);
+const mv = articles(purpose);
+const $m = $of(mandate);
+const mParas = $m('h2').nextAll('p').toArray().filter(x => !$m(x).hasClass('eyebrow')).map(x => sp($m(x).text())).filter(Boolean);
+const drivers = $m('li').toArray().map(x => sp($m(x).text()));
+const driversLead = sp($m('h3').next('p').text());
+const $g = $of(goals);
+const objectives = articles(goals).sort((a, b) => (a.num || '').localeCompare(b.num || ''));
+const objIcon = (t: string) => /proliferation/i.test(t) ? 'export' : /safety/i.test(t) ? 'cbrn' : /retraining|grants/i.test(t) ? 'capacity' : 'globe';
+const paras = mParas.slice(0, 4);
+---
+<Shell p={p} type="About">
+  <section class="sec ink">
+    <div class="wrap">
+      <h2 class="sr-only">{sp($of(purpose)('h2').text())}</h2>
+      <div class="grid c2" style="gap:56px">
+        {mv.map(m => (
+          <div style="display:grid;gap:18px;align-content:start">
+            <span class="chip" style="justify-self:start;background:var(--or);color:var(--ink)"><svg class="icon"><use href={`#i-${/vision/i.test(m.title) ? 'vision' : 'mission'}`} /></svg>{m.title}</span>
+            <p style="font-family:var(--display);font-size:clamp(30px,3.4vw,46px);line-height:1.1;font-weight:400">{m.ps[0]}</p>
+            {m.ps[1] && <p style="color:var(--steel)">{m.ps[1]}</p>}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head"><div><h2 class="sec-title">{sp($m('h2').text())}</h2><p class="sec-lead">{sp($m('p.eyebrow').text())}</p></div></div>
+      <div class="split" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
+        <ol class="passports" aria-label="Milestones">
+          <li class="passport" style="grid-template-columns:150px minmax(0,1fr)"><span class="code">1992</span><p>{paras[0]}</p></li>
+          <li class="passport" style="grid-template-columns:150px minmax(0,1fr)"><span class="code" style="font-size:32px">2017</span><p>{paras[1]}</p></li>
+        </ol>
+        <div>
+          <details class="fold"><summary>Read more<svg class="icon"><use href="#i-chevron" /></svg></summary>
+            <div class="fold-body prose">{paras.slice(2).map(t => <p>{t}</p>)}</div>
+          </details>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:48px">
+        <h3 class="panel-title">{sp($m('h3').text())}</h3>
+        <p style="color:var(--text-2);margin-bottom:18px">{driversLead}</p>
+        <ul class="grid c3" style="gap:10px">{drivers.map(d => <li class="tile" style="flex-direction:row;align-items:center;padding:16px 18px;background:#fff"><svg class="icon lg" style="width:28px;height:28px"><use href="#i-policy" /></svg><span style="font-weight:600;color:var(--navy)">{d}</span></li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec paper">
+    <div class="wrap">
+      <div class="sec-head"><div><h2 class="sec-title">{sp($g('h2').text())}</h2><p class="sec-lead">{sp($g('h2').next('p').text())}</p><p class="sec-lead" style="margin-top:4px;font-size:15px">{sp($g('p.eyebrow').text())}</p></div></div>
+      <ol class="grid c2">
+        {objectives.map(o => (
+          <li class="tile" style="gap:16px">
+            <div style="display:flex;justify-content:space-between;align-items:center"><svg class="icon lg"><use href={`#i-${objIcon(o.title)}`} /></svg><span class="domain-count">{o.num}</span></div>
+            <h3>{o.title}</h3>
+            <details class="fold"><summary>Read more<svg class="icon"><use href="#i-chevron" /></svg></summary><div class="fold-body"><p>{o.ps.find(t => t.length > 40)}</p></div></details>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</Shell>

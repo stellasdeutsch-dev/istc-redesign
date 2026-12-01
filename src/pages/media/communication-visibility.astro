@@ -1,0 +1,43 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import Doc from '../../components/Doc.astro';
+import { page, $of, sp, initials } from '../../lib/data';
+const p = page('/media/communication-visibility');
+const S = (re: RegExp) => $of(p.sections.find(s => re.test(s.html))?.html || '');
+const logoSet = ($: any) => $('img').toArray().map((im: any) => { const box = $(im).parent(); const h3 = $(im).nextAll('h3').first().length ? $(im).nextAll('h3').first() : box.find('h3').first(); const next = $(im).nextAll('a').first(); return { img: $(im).attr('src'), t: sp($(im).nextAll('h3').first().text()), d: sp($(im).nextAll('p').first().text()), href: next.attr('href'), dark: /negative/i.test($(im).attr('src') || '') }; });
+const orig = S(/Original Logo/), impl = S(/Implemented by/), guide = S(/<h2>Guidelines/), contact = S(/Media contact/), follow = S(/Follow ISTC/);
+const hashtag = p.sections.find(s => /#ISTC/.test(s.html));
+const people = contact('p').toArray().map((x: any) => sp(contact(x).text())).filter(Boolean);
+const mail = contact('a[href^="mailto:"]').first();
+const socials = follow('a').toArray().map((a: any) => ({ href: follow(a).attr('href'), ps: follow(a).find('p').toArray().map((x: any) => sp(follow(x).text())) }));
+const sIcon = (n: string) => /linkedin/i.test(n) ? 'linkedin' : /facebook/i.test(n) ? 'facebook' : 'youtube';
+---
+<Shell p={p} type="Media">
+  {[orig, impl].map(($: any) => (
+    <section class="sec">
+      <div class="wrap">
+        <div class="sec-head"><h2 class="sec-title">{sp($('h2').text())}</h2></div>
+        <ul class="docs c3">{logoSet($).map((l: any) => <li><Doc href={l.href} name={l.t} preview={l.img} dark={l.dark} note={l.d} /></li>)}</ul>
+      </div>
+    </section>
+  ))}
+  <section class="sec paper">
+    <div class="wrap" style="display:grid;gap:40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
+      <div>
+        <h2 class="sec-title">{sp(guide('h2').text())}</h2>
+        <div class="tile" style="margin-top:24px;background:#fff"><svg class="icon lg"><use href="#i-reports" /></svg><h3>{sp(guide('h3').text())}</h3><p>{sp(guide('p').text())}</p><a class="btn btn-navy" style="align-self:flex-start" href={guide('a[href*="/files/"]').attr('href') ? (import.meta.env.BASE_URL.replace(/\/$/, '') + guide('a[href*="/files/"]').attr('href')) : '#'} download><svg class="icon"><use href="#i-download" /></svg>{sp(guide('a[href*="/files/"]').text())}</a></div>
+      </div>
+      <div>
+        <h2 class="sec-title">{sp(contact('h2').text())}</h2>
+        <div class="tile" style="margin-top:24px;background:#fff"><div class="person"><span class="avatar">{initials(people[0] || '')}</span><div><h3>{people[0]}</h3><p>{people[1]}</p></div></div><a class="btn btn-or" style="align-self:flex-start" href={mail.attr('href')}><svg class="icon"><use href="#i-mail" /></svg>{sp(mail.text())}</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="sec-title">{sp(follow('h2').text())}</h2></div>
+      <ul class="grid c3">{socials.map((s: any) => <li><a class="tile" href={s.href} target="_blank" rel="noopener"><svg class="icon lg"><use href={`#i-${sIcon(s.ps[0])}`} /></svg><h3>{s.ps[0]}</h3><p>{s.ps[1]}</p><span class="chip" style="align-self:flex-start">{s.ps[2]}</span><span class="more">{s.ps[3]}<svg class="icon"><use href="#i-external" /></svg></span></a></li>)}</ul>
+      {hashtag && <p class="sec-lead" style="margin-top:28px" set:html={$of(hashtag.html)('p').last().html()} />}
+    </div>
+  </section>
+</Shell>

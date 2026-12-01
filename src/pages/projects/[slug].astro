@@ -1,0 +1,40 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import { projects, flag, page, fixHtml } from '../../lib/data';
+import { url } from '../../lib/site';
+import { iconFor } from '../../lib/icons';
+export function getStaticPaths() { return projects.map(p => ({ params: { slug: p.slug }, props: { p } })); }
+const { p } = Astro.props;
+const tabs = page('/projects').subnav;
+const icon = (l: string) => /number/i.test(l) ? 'number' : /status/i.test(l) ? 'status' : /countr|location/i.test(l) ? 'countries' : /date/i.test(l) ? 'calendar' : /partner/i.test(l) ? 'partner' : iconFor(l);
+---
+<Shell title={p.title} lead={null} image={p.image} compact crumbs={[{ label: 'Home', href: '/' }, { label: 'Projects', href: '/projects' }, { label: p.title, href: null }]} tabs={tabs} type="Project">
+  <span slot="hero" class="chips" style="margin-top:20px"><span class="chip" style="background:var(--or);color:var(--ink);font-weight:700">{p.code}</span>{p.status && <span class:list={['status', p.status.toLowerCase()]}>{p.status}</span>}</span>
+  <section class="sec" style="padding-top:48px">
+    <div class="wrap">
+      <a class="more" href={url('/projects')} style="margin-bottom:24px"><svg class="icon" style="transform:none"><use href="#i-arrow-left" /></svg>Back to Projects</a>
+      <div class="split">
+        <div style="display:grid;gap:44px">
+          {p.sections.map(s => (
+            <section><h2 class="sec-title" style="font-size:36px;margin-bottom:16px">{s.title}</h2><div class="prose" set:html={fixHtml(s.html)} /></section>
+          ))}
+          {p.institutes.length > 0 && (
+            <section><h2 class="sec-title" style="font-size:36px;margin-bottom:16px">Participating institutes</h2>
+              <ul class="docs">{p.institutes.map(i => <li class="doc" style="cursor:default"><span class="doc-ico"><svg class="icon"><use href="#i-institute" /></svg></span><span><span class="doc-name">{i.name}</span></span>{i.role && <span class="chip" style="margin-left:auto">{i.role}</span>}</li>)}</ul>
+            </section>
+          )}
+          {p.fields.length > 0 && <section><h2 class="sec-title" style="font-size:36px;margin-bottom:16px">Scientific fields</h2><div class="chips">{p.fields.map(f => <span class="chip">{f}</span>)}</div></section>}
+        </div>
+        <aside class="aside panel">
+          <h2 class="panel-title">Project Passport</h2>
+          <dl class="facts">
+            {p.passport.map(f => (
+              <div><svg class="icon"><use href={`#i-${icon(f.label)}`} /></svg><dt>{f.label}:</dt>
+                <dd>{/countr|location/i.test(f.label) ? <span style="display:grid;gap:6px">{p.countries.map(c => <span style="display:flex;align-items:center;gap:8px">{flag(c) && <img class="flag" src={flag(c)!} alt="" width="24" height="16" />}{c}</span>)}</span> : /status/i.test(f.label) ? <span class:list={['status', f.value.toLowerCase()]}>{f.value}</span> : f.value}</dd></div>
+            ))}
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+</Shell>

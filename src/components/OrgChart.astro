@@ -1,0 +1,18 @@
+---
+// Organisation structure as a diagram. Words from Governance & Member States pages.
+interface Props { director: string; directorLabel: string; hq: string; hqCity: string; branches: string[]; departments: string[] }
+const { director, directorLabel, hq, hqCity, branches, departments } = Astro.props;
+---
+<div class="chart" role="img" aria-label="Organisation structure">
+  <div class="chart-side">
+    <div class="chart-node dark"><svg class="icon"><use href="#i-governance" /></svg><div><strong>Governing Board</strong><span>Member States</span></div></div>
+    <span class="link-h" aria-hidden="true"></span>
+    <div class="chart-node"><svg class="icon"><use href="#i-experts" /></svg><div><strong>Scientific Advisory Committee</strong></div></div>
+  </div>
+  <span class="chart-v" aria-hidden="true"></span>
+  <div class="chart-node"><svg class="icon"><use href="#i-user" /></svg><div><span>{directorLabel}</span><strong>{director}</strong></div></div>
+  <span class="chart-v" aria-hidden="true"></span>
+  <div class="chart-node dark"><svg class="icon"><use href="#i-hq" /></svg><div><strong>{hq}</strong><span>{hqCity}</span></div></div>
+  <div class="depts">{departments.map(d => <span class="chip line">{d}</span>)}</div>
+  <div class="chart-branches">{branches.map(b => <div class="chart-node"><svg class="icon"><use href="#i-office" /></svg><div><strong>{b}</strong></div></div>)}</div>
+</div>

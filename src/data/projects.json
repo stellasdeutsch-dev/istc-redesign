@@ -42883,6 +42883,64 @@
   "summary": "The projects puprpose is study on chemical interaction of SiC coating layer with fission product palladium in highly-burned TRISO-coated fuel particle for demonstartion of practical HTGR fuel integrity"
  },
  {
+  "path": "/projects/kz-0023-adaptation-of-plants-to-ionizing-radiation-mechanisms-and-patterns-2",
+  "slug": "kz-0023-adaptation-of-plants-to-ionizing-radiation-mechanisms-and-patterns-2",
+  "title": "Adaptation of plants to ionizing radiation: mechanisms and patterns",
+  "image": {
+   "src": "/media/hero_projects_57ba52721e.jpg",
+   "alt": "Engineers inspecting a water treatment plant"
+  },
+  "sections": [
+   {
+    "title": "Project overview",
+    "html": "<p>The main goal of the project is to analyze the mechanisms of formation of long-term biological consequences and to identify general patterns of adaptation of natural plant populations to the levels of radiation exposure actually encountered in the biosphere.<br>\nProject objectives<br>\nTo achieve this goal, the following tasks have been identified:<br></p>\n<ol>\n<li>Justify the selection of experimental sites varying in both the level and composition of radionuclides; sampling, analysis of plant and soil samples for the content of radionuclides and heavy metals. Develop a dosimetric model and assess the doses absorbed by plants.<br>\n2. Assess the proportion of abortive seeds and the viability (germination ability, germination readiness, seedling morphology) of wild cereals (feather grass, koeleria) in areas varying in radionuclide level and composition. To assess the radioresistance (construction of dose response relationship) of seeds of wild cereals (feather grass, koeleria) and compare the radioresistance of seeds from control and radionuclide-contaminated areas (radioadaptation phenomenon). Assess the adaptive potential of seeds to abiotic stressors of different nature (cross adaptation). To assess the efficiency of photosynthesis in plants under field conditions in areas varying in radionuclide level and composition. To evaluate cytogenetic effects, antioxidant and phytohormonal status in populations of wild cereals from areas with varying in radionuclide level and composition.</li>\n</ol>"
+   },
+   {
+    "title": "Full title",
+    "html": "<p>Adaptive response of wild cereals to increased levels of radioactive contamination: mechanisms and patterns, focusing on fundamental research into radiation resilience and biological adaptation mechanisms.</p>"
+   }
+  ],
+  "passport": [
+   {
+    "label": "Project number",
+    "value": "KZ-0023"
+   },
+   {
+    "label": "Status",
+    "value": "Ongoing"
+   },
+   {
+    "label": "Participating countries",
+    "value": "Kazakhstan"
+   },
+   {
+    "label": "Start/End date",
+    "value": "May 01, 2026"
+   },
+   {
+    "label": "Implementing partner",
+    "value": "Institute of Radiation Safety and Ecology"
+   }
+  ],
+  "countries": [
+   "Kazakhstan"
+  ],
+  "fields": [
+   "Radiobiology"
+  ],
+  "institutes": [
+   {
+    "name": "Institute of Radiation Safety and Ecology",
+    "role": "Lead institute"
+   }
+  ],
+  "code": "KZ-0023",
+  "status": "Ongoing",
+  "dates": "May 01, 2026",
+  "partner": "Institute of Radiation Safety and Ecology",
+  "summary": "The main goal of the project is to analyze the mechanisms of formation of long-term biological consequences and to identify general patterns of adaptation of natural plant populations to the levels of radiation exposure actually encountered in the biosphere. Project objectives To achieve this goal, the following tasks have been identified: Justify the selection of experimental sites varying in bot"
+ },
+ {
   "path": "/projects/kz-0023-adaptation-of-plants-to-ionizing-radiation-mechanisms-and-patterns",
   "slug": "kz-0023-adaptation-of-plants-to-ionizing-radiation-mechanisms-and-patterns",
   "title": "Adaptation of plants to ionizing radiation: mechanisms and patterns",

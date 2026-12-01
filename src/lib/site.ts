@@ -11,16 +11,15 @@ export function url(p: string | null | undefined): string {
   return BASE + withSlash + rest;
 }
 
-export type NavItem = { label: string; href: string; icon: string; children?: { label: string; href: string; icon: string }[]; photo?: string; blurb?: string };
-// blurb: each section's own lead sentence from its page
+export type NavLink = { label: string; href: string; icon: string };
+export type NavItem = { label: string; href: string; icon: string; children?: NavLink[] };
+// Labels and order exactly as on the original header. Each drop-down lists the same pages as that section's tabs.
 export const NAV: NavItem[] = [
-  { label: 'About', href: '/about/mission-mandate', icon: 'about', photo: '/media/hero_mission_mandate_26400ee4eb.jpg',
-    blurb: 'Who we are, what we stand for, and the legal and strategic framework that guides our work.',
-    children: [
+  { label: 'About', href: '/about/mission-mandate', icon: 'about', children: [
       { label: 'Mission & Mandate', href: '/about/mission-mandate', icon: 'mission' },
       { label: 'Governance & Member States', href: '/about/governance', icon: 'governance' },
       { label: 'Documents & Reports', href: '/about/documents-reports', icon: 'reports' },
-      { label: 'Partners & Collaboration', href: '/about/partners-collaboration', icon: 'handshake' },
+      { label: 'Partners & Collaboration', href: '/partnerships', icon: 'handshake' },
       { label: 'Expert & Consultant Database', href: '/about/expert-database', icon: 'experts' },
     ] },
   { label: 'Projects', href: '/projects', icon: 'projects', children: [
@@ -28,8 +27,11 @@ export const NAV: NavItem[] = [
       { label: 'Thematic Areas', href: '/projects/thematic-areas', icon: 'areas' },
     ] },
   { label: 'Partnerships', href: '/partnerships', icon: 'handshake' },
-  { label: 'Tenders', href: '/tenders', icon: 'tender' },
-  { label: 'Calls', href: '/calls', icon: 'grant', children: [
+  { label: 'Tenders', href: '/tenders', icon: 'tender', children: [
+      { label: 'Tenders', href: '/tenders', icon: 'tender' },
+      { label: 'Consultants', href: '/tenders/consultants', icon: 'experts' },
+    ] },
+  { label: 'Calls', href: '/calls/apply-for-grants', icon: 'grant', children: [
       { label: 'Apply for Grants', href: '/calls/apply-for-grants', icon: 'grant' },
       { label: 'Portal', href: '/calls/portal', icon: 'portal' },
       { label: 'Expert & Consultant Database', href: '/calls/expert-database', icon: 'experts' },
@@ -40,9 +42,17 @@ export const NAV: NavItem[] = [
       { label: 'Communication & Visibility', href: '/media/communication-visibility', icon: 'visibility' },
     ] },
 ];
+// Home "Start here": each audience goes straight to its pages (page names from the original menu)
+export const ROLES = [
+  { role: 'Researchers', icon: 'science', links: [['Apply for Grants', '/calls/apply-for-grants'], ['Portal', '/calls/portal'], ['Projects', '/projects'], ['Thematic Areas', '/projects/thematic-areas']] },
+  { role: 'Partners', icon: 'handshake', links: [['Governance & Member States', '/about/governance'], ['Documents & Reports', '/about/documents-reports'], ['Partnerships', '/partnerships']] },
+  { role: 'Suppliers and experts', icon: 'tender', links: [['Tenders', '/tenders'], ['Consultants', '/tenders/consultants'], ['Expert & Consultant Database', '/calls/expert-database']] },
+  { role: 'Media', icon: 'news', links: [['Newsroom', '/media/newsroom'], ['Communication & Visibility', '/media/communication-visibility']] },
+  { role: 'Job seekers', icon: 'career', links: [['Careers', '/calls/careers']] },
+];
 
 export const FOOTER = {
-  about: NAV[0].children!,
+  about: NAV[0].children!.slice(0, 4),
   navigation: [
     { label: 'About', href: '/about/mission-mandate' },
     { label: 'Projects', href: '/projects' },

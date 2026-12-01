@@ -1,0 +1,7 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import ExpertDb from '../../components/ExpertDb.astro';
+import { page } from '../../lib/data';
+const p = page('/calls/expert-database');
+---
+<Shell p={p} type="Calls"><ExpertDb p={p} /></Shell>

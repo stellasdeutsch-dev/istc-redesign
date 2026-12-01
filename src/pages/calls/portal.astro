@@ -1,0 +1,13 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import { page } from '../../lib/data';
+import { url } from '../../lib/site';
+const p = page('/calls/portal');
+---
+<Shell p={p} type="Calls">
+  <section class="sec"><div class="wrap"><ul class="grid c3">
+    <li><a class="tile" href={url('/calls/apply-for-grants')}><svg class="icon lg"><use href="#i-grant" /></svg><h3>Apply for Grants</h3></a></li>
+    <li><a class="tile" href={url('/calls/expert-database')}><svg class="icon lg"><use href="#i-experts" /></svg><h3>Expert &amp; Consultant Database</h3></a></li>
+    <li><a class="tile" href={url('/calls/careers')}><svg class="icon lg"><use href="#i-career" /></svg><h3>Careers</h3></a></li>
+  </ul></div></section>
+</Shell>

@@ -1,0 +1,37 @@
+---
+import Shell from '../../../layouts/Shell.astro';
+import { page, $of, sp, flag, initials } from '../../../lib/data';
+import { BASE } from '../../../lib/site';
+const p = page('/about/governance');
+const $ = $of(p.sections[0].html);
+const lead = sp($('h2').next('p').text());
+const sentences = lead.match(/[^.]+\./g)!.map(s => s.trim());
+const chair = $('article').first();
+const chairImg = chair.find('img').attr('src');
+const chairRole = sp(chair.find('p').filter((_, x) => sp($(x).text()).length < 30 && sp($(x).text()).length > 0).first().text());
+const chairName = sp(chair.find('h3').text());
+const chairBio = sp(chair.find('p').last().text());
+const reps = $('ul article').toArray().map(a => ({ country: sp($(a).find('h3').text()), name: sp($(a).find('p').last().text()) }));
+// what the Board does: the duties named in the lead, as tiles (same words)
+const duties = [['develop policies for the Center', 'mission'], ['approve new members', 'countries'], ['decide on the annual budget', 'payment'], ['set funding criteria and levels', 'areas'], ['select which project proposals to fund', 'projects']];
+---
+<Shell p={p} type="About">
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head"><div><h2 class="sec-title">{sp($('h2').text())}</h2><p class="sec-lead" style="font-size:20px">{sentences[0]}</p></div></div>
+      <ul class="grid c4" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">{duties.map(([t, ic]) => <li class="tile"><svg class="icon lg"><use href={`#i-${ic}`} /></svg><h3 style="font-size:22px">{t}</h3></li>)}</ul>
+      <details class="fold" style="margin-top:28px"><summary>Read more<svg class="icon"><use href="#i-chevron" /></svg></summary><div class="fold-body prose">{sentences.slice(1).map(s => <p>{s}</p>)}</div></details>
+    </div>
+  </section>
+  <section class="sec ink">
+    <div class="wrap" style="display:grid;gap:40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:center">
+      <div class="person" style="align-items:center;gap:28px"><span class="avatar" style="width:160px;height:160px">{chairImg ? <img src={BASE + chairImg} alt={chairName} /> : initials(chairName)}</span><div><p style="color:var(--steel)">{chairRole}</p><h2 class="sec-title" style="font-size:40px">{chairName}</h2></div></div>
+      <details class="fold on-dark"><summary>Read more<svg class="icon"><use href="#i-chevron" /></svg></summary><div class="fold-body"><p style="color:var(--steel)">{chairBio}</p></div></details>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <ul class="grid c4" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">{reps.map(r => <li class="tile" style="gap:10px"><img class="flag" src={flag(r.country)!} alt="" width="48" height="32" style="width:48px;height:32px" /><h3 style="font-size:24px">{r.country}</h3><p>{r.name}</p></li>)}</ul>
+    </div>
+  </section>
+</Shell>

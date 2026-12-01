@@ -1,0 +1,13 @@
+---
+import Shell from '../../../../layouts/Shell.astro';
+import { sac, page, $of, sp, fixHtml } from '../../../../lib/data';
+export function getStaticPaths() { return sac.map(m => ({ params: { slug: m.slug }, props: { m } })); }
+const { m } = Astro.props;
+const tabs = page('/about/governance').subnav;
+const $ = $of(m.html);
+$('h1').remove(); $('section').first().find('img').remove();
+const body = $('#r').html() || '';
+---
+<Shell title={m.name} lead={null} image={page('/about/governance').hero.image} compact crumbs={[{ label: 'Home', href: '/' }, { label: 'Governance & Member States', href: '/about/governance' }, { label: 'Scientific Advisory Committee', href: '/about/governance/sac' }, { label: m.name, href: null }]} tabs={tabs} type="Person">
+  <section class="sec"><div class="wrap"><div class="prose" set:html={fixHtml(body)} /></div></section>
+</Shell>

@@ -1,0 +1,18 @@
+---
+import { url, unCaps, BASE } from '../lib/site';
+interface Props { title: string; lead?: string | null; image?: { src: string; alt: string } | null; crumbs?: { label: string; href: string | null }[]; compact?: boolean }
+const { title, lead, image, crumbs = [], compact = false } = Astro.props;
+---
+<section class:list={['page-hero', { compact }]}>
+  {image && <div class="ph-img"><img src={BASE + image.src} alt={/test/i.test(image.alt) ? '' : image.alt} fetchpriority="high" /></div>}
+  <div class="wrap">
+    {crumbs.length > 1 && (
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>{crumbs.map((c, i) => <li>{c.href && i < crumbs.length - 1 ? <a href={url(c.href)}>{c.label}</a> : <span aria-current={i === crumbs.length - 1 ? 'page' : undefined}>{c.label}</span>}</li>)}</ol>
+      </nav>
+    )}
+    <h1>{unCaps(title)}</h1>
+    {lead && <p class="ph-lead">{lead}</p>}
+    <slot />
+  </div>
+</section>
