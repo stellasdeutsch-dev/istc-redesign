@@ -1,25 +1,11 @@
-# ISTC website — redesign (Concept D "Registry & Atlas")
+# ISTC website: content and checks
 
-Static rebuild of the ISTC website with Astro, published on GitHub Pages: https://stellasdeutsch-dev.github.io/istc-redesign/
-Design file: https://www.figma.com/design/dieu0ZpqslBVKxjl3nKJOZ
+The redesign was removed on 2 December 2026 (design, Figma screens and site code). What stays here is the content taken word for word from the live ISTC site and the tools around it, for the next design and for Strapi.
 
-- Text is word for word from the live ISTC site (read-only crawl, test records left out). Every page leads with a visual (timeline, flow diagram, organisation chart, icon tiles); long text folds away.
-- Menu labels and order as on the original; each drop-down equals that section's tabs. Home routes each audience to its pages.
-- Font Roboto / Roboto Condensed, ISTC navy and orange, own icon set (no Lucide), no gradients, motion off for reduced motion.
+- `src/data/`: pages, 750 projects, news, vacancies, SAC, thematic areas, flags (read-only crawl, test records left out)
+- `public/media/`, `public/files/`, `public/flags/`, `public/brand/`: images, documents, flags, ISTC logos
+- `data/`: crawl index, media and asset maps, duplicate projects
+- `scripts/crawl.mjs` (+ `crawl-lib.mjs`, `refetch.mjs`): read-only crawl; `scripts/extract.mjs`: JSON in `src/data/`; `scripts/fetch-assets.mjs`: files into `public/`
+- Checks for a future build: `scripts/check.mjs` (every text block of the original is present), `scripts/links.mjs`, `scripts/smoke.mjs` (390/834/1440), `scripts/hover-check.mjs`, `scripts/shoot.mjs`
 
-## Scripts
-- `scripts/crawl.mjs` (+ `crawl-lib.mjs`, `refetch.mjs`) — read-only crawl into `data/raw/` (not committed)
-- `scripts/extract.mjs` — clean JSON in `src/data/`; `scripts/fetch-assets.mjs` — images and files into `public/media/`
-- `scripts/check.mjs` — completeness: every text block of the original must be on the new page
-- `scripts/links.mjs` — every internal link resolves; `scripts/smoke.mjs <url>` — 390/834/1440: no sideways scroll, no console errors, no broken images, one h1
-- `scripts/hover-check.mjs <url> <paths…>` — every link and button reacts to hover
-- `scripts/shoot.mjs` — full-page screenshots; `scripts/research/shoot-refs.mjs` — reference-site captures
-
-```bash
-npm ci
-npm run build      # astro build + Pagefind search index
-npm run preview
-npm run verify     # build + completeness + links
-```
-
-Docs: `docs/01-audience-and-flows.md`, `docs/02-site-map.md`.
+Docs: `docs/01-audience-and-flows.md`, `docs/02-site-map.md`. The removed redesign is in git history (commit 5809153 and earlier).
