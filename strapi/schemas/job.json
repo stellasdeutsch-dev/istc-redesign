@@ -1,0 +1,50 @@
+{
+  "kind": "collectionType",
+  "collectionName": "jobs",
+  "info": {
+    "singularName": "job",
+    "pluralName": "jobs",
+    "displayName": "Vacancy"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "slug": {
+      "type": "uid",
+      "targetField": "title"
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "location": {
+      "type": "string"
+    },
+    "contractType": {
+      "type": "string"
+    },
+    "eligibility": {
+      "type": "text"
+    },
+    "experience": {
+      "type": "string"
+    },
+    "schedule": {
+      "type": "string"
+    },
+    "workingHours": {
+      "type": "string"
+    },
+    "closingDate": {
+      "type": "date"
+    },
+    "sections": {
+      "type": "json"
+    },
+    "applyNote": {
+      "type": "text"
+    }
+  }
+}

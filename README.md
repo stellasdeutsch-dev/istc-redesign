@@ -1,25 +1,112 @@
-# ISTC website — redesign (Concept D "Registry & Atlas")
+# ISTC website — redesign
 
-Static rebuild of the ISTC website with Astro, published on GitHub Pages: https://stellasdeutsch-dev.github.io/istc-redesign/
-Design file: https://www.figma.com/design/dieu0ZpqslBVKxjl3nKJOZ
+A rebuilt version of the ISTC website, focused on information architecture,
+usability and accessibility, with all content served through a CMS layer that
+Strapi can take over without touching a component.
 
-- Text is word for word from the live ISTC site (read-only crawl, test records left out). Every page leads with a visual (timeline, flow diagram, organisation chart, icon tiles); long text folds away.
-- Menu labels and order as on the original; each drop-down equals that section's tabs. Home routes each audience to its pages.
-- Font Roboto / Roboto Condensed, ISTC navy and orange, own icon set (no Lucide), no gradients, motion off for reduced motion.
+**Live:** https://stellasdeutsch-dev.github.io/istc-redesign/
+**Original build:** https://stellasdeutsch-dev.github.io/istc-website/
 
-## Scripts
-- `scripts/crawl.mjs` (+ `crawl-lib.mjs`, `refetch.mjs`) — read-only crawl into `data/raw/` (not committed)
-- `scripts/extract.mjs` — clean JSON in `src/data/`; `scripts/fetch-assets.mjs` — images and files into `public/media/`
-- `scripts/check.mjs` — completeness: every text block of the original must be on the new page
-- `scripts/links.mjs` — every internal link resolves; `scripts/smoke.mjs <url>` — 390/834/1440: no sideways scroll, no console errors, no broken images, one h1
-- `scripts/hover-check.mjs <url> <paths…>` — every link and button reacts to hover
-- `scripts/shoot.mjs` — full-page screenshots; `scripts/research/shoot-refs.mjs` — reference-site captures
+Three pages document the work itself:
+
+| Page | What it covers |
+| --- | --- |
+| [`/redesign-notes`](https://stellasdeutsch-dev.github.io/istc-redesign/redesign-notes/) | Every change, with the problem it addresses |
+| [`/wireframes`](https://stellasdeutsch-dev.github.io/istc-redesign/wireframes/) | IA before/after, the three page templates, grid rules |
+| [`/design-system`](https://stellasdeutsch-dev.github.io/istc-redesign/design-system/) | Colour roles, type scale, components, accessibility rules |
+
+## What changed
+
+- **Information architecture** — five department-shaped menus became four
+  intent-shaped groups. `Get involved` gathers funding, tenders, the expert
+  roster and careers, each labelled with its audience.
+- **Page headers** — the repeated dark stock-photo banner is gone. Interior
+  pages open with breadcrumb, eyebrow, H1 and a lead that says what the page is
+  for. Photography is kept where it is editorial.
+- **Filters that work** — search, filtering and sorting are functional on
+  projects, tenders, news and site search. Active filters are removable chips,
+  result counts are announced, and every list has an empty state.
+- **Deadlines in words** — "Closes in 6 days" alongside the date, so urgency
+  does not depend on colour.
+- **Typography** — 16px body copy on a defined scale, left-aligned, capped at 68
+  characters. Inter for text and tabular figures, Poppins for display.
+- **Motion** — content reveals as it scrolls into view, statistics count up,
+  filtered results re-animate so the change is legible, and cards, buttons and
+  the header respond to interaction. See the caveats below for how it degrades.
+- **Themes** — light and dark from one set of semantic tokens, defaulting to the
+  OS preference, with full `prefers-reduced-motion` support.
+- **No dead ends** — every navigation entry resolves to a real page, and the
+  header search actually searches.
+
+## Stack
+
+- Next.js (App Router), `output: "export"` — a fully static site
+- TypeScript, Tailwind CSS v4
+- Poppins + Inter via `next/font`
+- Content from Strapi, or from the JSON seed in `/content`
+
+## Local development
 
 ```bash
-npm ci
-npm run build      # astro build + Pagefind search index
-npm run preview
-npm run verify     # build + completeness + links
+npm install
+npm run dev
 ```
 
-Docs: `docs/01-audience-and-flows.md`, `docs/02-site-map.md`.
+## Build
+
+```bash
+npm run build
+```
+
+Output lands in `out/`. For the GitHub Pages project site:
+
+```bash
+NEXT_PUBLIC_BASE_PATH=/istc-redesign npm run build
+```
+
+## Content
+
+```
+content/          JSON seed, shaped exactly like Strapi v5 REST responses
+strapi/schemas/   Strapi content-type schemas, ready to drop into a Strapi project
+strapi/README.md  Step-by-step guide to connecting a live Strapi instance
+lib/cms.ts        The only module that knows where content comes from
+```
+
+To switch to Strapi, set `STRAPI_API_URL` (and optionally `STRAPI_API_TOKEN`)
+and rebuild. Nothing else changes. See [`strapi/README.md`](strapi/README.md).
+
+## Project structure
+
+```
+app/          route segments
+components/   shared UI — header, footer, page header, explorers, primitives
+content/      CMS seed
+lib/          cms client, media helpers, date formatting, types
+public/img/   imagery cropped from the original design frames
+strapi/       content-type schemas and setup guide
+```
+
+## Caveats
+
+- **Sample content.** The seed keeps the real copy from the design where it
+  existed, and adds plausible sample records (six extra projects, extra tenders
+  and vacancies) so filtering and sorting are demonstrable. Replace them with
+  real records before launch.
+- **Imagery is 1x.** Assets were cropped from flattened design PNGs, since no
+  Figma exports were available. The design itself marks hero photography as
+  "specimen image — to be replaced".
+- **Project photography.** The original stock images had project codes burned
+  into the pixels, which only matched three records. Until per-project imagery
+  exists, projects are identified by their thematic-area colour, that area's
+  icon and the code set in real text.
+- **Static deadlines.** Countdowns are computed at build time. The deploy
+  workflow rebuilds weekly; a Strapi webhook can also trigger it.
+- **Motion degrades to nothing, safely.** Hidden starting states are scoped to
+  `html.js` — a class added by an inline script — so a reader without JavaScript
+  sees finished content rather than a blank page. `prefers-reduced-motion:
+  reduce` skips every entrance, print forces everything visible, and reveals run
+  on an IntersectionObserver with a rect-measuring fallback on scroll, resize and
+  layout change, so an observer that never fires cannot hide content. Counting
+  statistics always rest on the real figure.
+- This is a design prototype, not an official ISTC publication.

@@ -1,0 +1,294 @@
+{
+  "data": [
+    {
+      "id": 1,
+      "documentId": "td-1",
+      "slug": "it-infrastructure-astana-hq",
+      "reference": "ISTC-2026-KZ-017",
+      "title": "Provision of IT infrastructure and network equipment — Astana HQ",
+      "category": "Goods",
+      "status": "open",
+      "country": "Kazakhstan",
+      "location": "Astana",
+      "publishedOn": "2026-08-14",
+      "deadline": "2026-09-04",
+      "description": [
+        "ISTC invites qualified suppliers to submit proposals for the supply and installation of IT infrastructure and network equipment at the Astana headquarters. The procurement covers the full scope of equipment, delivery, installation and configuration as detailed in the technical specifications.",
+        "The contract will be awarded to the supplier offering the best value for money in accordance with ISTC procurement rules. ISTC reserves the right to reject any or all offers without incurring any obligation to inform the affected applicants."
+      ],
+      "scope": [
+        "Supply and delivery of servers, networking switches and cabling equipment",
+        "Installation and configuration of all network infrastructure",
+        "Integration with existing ISTC IT systems",
+        "On-site testing and commissioning",
+        "Staff handover and basic training",
+        "12-month warranty and post-installation support"
+      ],
+      "eligibility": [
+        "Legally registered company with a minimum of 3 years of experience in IT infrastructure supply",
+        "Demonstrated capacity to deliver equivalent contracts in Kazakhstan or the Central Asia region",
+        "Certified partnership or reseller status with at least one major equipment manufacturer",
+        "Ability to provide after-sales support and warranty services in Astana"
+      ],
+      "documents": [
+        {
+          "title": "Tender notice",
+          "format": "PDF",
+          "size": "245 KB",
+          "note": "Published 2026-08-14"
+        },
+        {
+          "title": "Technical specifications",
+          "format": "PDF",
+          "size": "1.2 MB",
+          "note": "Published 2026-08-14"
+        },
+        {
+          "title": "Submission form",
+          "format": "DOCX",
+          "size": "85 KB",
+          "note": "Published 2026-08-14"
+        },
+        {
+          "title": "Conflict of interest and sanctions proceedings disclosure form",
+          "format": "PDF",
+          "size": "120 KB",
+          "note": "General conditions"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "documentId": "td-2",
+      "slug": "annual-audit-services-2025",
+      "reference": "ISTC-2025-FIN-004",
+      "title": "Annual audit services — financial year 2025",
+      "category": "Services",
+      "status": "closed",
+      "country": "Kazakhstan",
+      "location": "Astana",
+      "publishedOn": "2025-11-01",
+      "deadline": "2025-12-15",
+      "description": [
+        "ISTC invites qualified suppliers to submit proposals for annual audit services. Full requirements are set out in the tender dossier.",
+        "The contract will be awarded to the supplier offering the best value for money in accordance with ISTC procurement rules."
+      ],
+      "scope": [
+        "Full scope is described in the tender dossier."
+      ],
+      "eligibility": [
+        "Legally registered company with relevant sector experience",
+        "Demonstrated capacity to deliver equivalent contracts in the region"
+      ],
+      "documents": [
+        {
+          "title": "Tender notice",
+          "format": "PDF",
+          "size": "210 KB",
+          "note": "Published 2025-11-01"
+        },
+        {
+          "title": "Submission form",
+          "format": "DOCX",
+          "size": "85 KB",
+          "note": "Published 2025-11-01"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "documentId": "td-3",
+      "slug": "translation-interpretation-services",
+      "reference": "ISTC-2026-ADM-009",
+      "title": "Translation and interpretation services — English / Russian / Kazakh",
+      "category": "Services",
+      "status": "open",
+      "country": "Kazakhstan",
+      "location": "Astana",
+      "publishedOn": "2026-08-05",
+      "deadline": "2026-09-25",
+      "description": [
+        "ISTC invites qualified suppliers to submit proposals for translation and interpretation services. Full requirements are set out in the tender dossier.",
+        "The contract will be awarded to the supplier offering the best value for money in accordance with ISTC procurement rules."
+      ],
+      "scope": [
+        "Full scope is described in the tender dossier."
+      ],
+      "eligibility": [
+        "Legally registered company with relevant sector experience",
+        "Demonstrated capacity to deliver equivalent contracts in the region"
+      ],
+      "documents": [
+        {
+          "title": "Tender notice",
+          "format": "PDF",
+          "size": "210 KB",
+          "note": "Published 2026-08-05"
+        },
+        {
+          "title": "Submission form",
+          "format": "DOCX",
+          "size": "85 KB",
+          "note": "Published 2026-08-05"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "documentId": "td-4",
+      "slug": "security-guard-services-astana",
+      "reference": "ISTC-2025-ADM-011",
+      "title": "Security guard services — Astana HQ building",
+      "category": "Services",
+      "status": "closed",
+      "country": "Kazakhstan",
+      "location": "Astana",
+      "publishedOn": "2025-10-12",
+      "deadline": "2025-11-30",
+      "description": [
+        "ISTC invites qualified suppliers to submit proposals for security guard services. Full requirements are set out in the tender dossier.",
+        "The contract will be awarded to the supplier offering the best value for money in accordance with ISTC procurement rules."
+      ],
+      "scope": [
+        "Full scope is described in the tender dossier."
+      ],
+      "eligibility": [
+        "Legally registered company with relevant sector experience",
+        "Demonstrated capacity to deliver equivalent contracts in the region"
+      ],
+      "documents": [
+        {
+          "title": "Tender notice",
+          "format": "PDF",
+          "size": "210 KB",
+          "note": "Published 2025-10-12"
+        },
+        {
+          "title": "Submission form",
+          "format": "DOCX",
+          "size": "85 KB",
+          "note": "Published 2025-10-12"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "documentId": "td-5",
+      "slug": "cbrn-laboratory-safety-assessment",
+      "reference": "ISTC-2026-CON-002",
+      "title": "Consultancy for CBRN laboratory safety assessment — Yerevan",
+      "category": "Consultancy",
+      "status": "open",
+      "country": "Armenia",
+      "location": "Yerevan",
+      "publishedOn": "2026-07-30",
+      "deadline": "2026-10-09",
+      "description": [
+        "ISTC invites qualified suppliers to submit proposals for consultancy for cbrn laboratory safety assessment. Full requirements are set out in the tender dossier.",
+        "The contract will be awarded to the supplier offering the best value for money in accordance with ISTC procurement rules."
+      ],
+      "scope": [
+        "Full scope is described in the tender dossier."
+      ],
+      "eligibility": [
+        "Legally registered company with relevant sector experience",
+        "Demonstrated capacity to deliver equivalent contracts in the region"
+      ],
+      "documents": [
+        {
+          "title": "Tender notice",
+          "format": "PDF",
+          "size": "210 KB",
+          "note": "Published 2026-07-30"
+        },
+        {
+          "title": "Submission form",
+          "format": "DOCX",
+          "size": "85 KB",
+          "note": "Published 2026-07-30"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "documentId": "td-6",
+      "slug": "office-furniture-tbilisi",
+      "reference": "ISTC-2026-GE-003",
+      "title": "Office furniture and equipment supply — Tbilisi branch office",
+      "category": "Goods",
+      "status": "closed",
+      "country": "Georgia",
+      "location": "Tbilisi",
+      "publishedOn": "2026-05-10",
+      "deadline": "2026-06-07",
+      "description": [
+        "ISTC invites qualified suppliers to submit proposals for office furniture and equipment supply. Full requirements are set out in the tender dossier.",
+        "The contract will be awarded to the supplier offering the best value for money in accordance with ISTC procurement rules."
+      ],
+      "scope": [
+        "Full scope is described in the tender dossier."
+      ],
+      "eligibility": [
+        "Legally registered company with relevant sector experience",
+        "Demonstrated capacity to deliver equivalent contracts in the region"
+      ],
+      "documents": [
+        {
+          "title": "Tender notice",
+          "format": "PDF",
+          "size": "210 KB",
+          "note": "Published 2026-05-10"
+        },
+        {
+          "title": "Submission form",
+          "format": "DOCX",
+          "size": "85 KB",
+          "note": "Published 2026-05-10"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "documentId": "td-7",
+      "slug": "field-sampling-equipment-bishkek",
+      "reference": "ISTC-2026-KG-006",
+      "title": "Field sampling equipment for water monitoring — Bishkek",
+      "category": "Goods",
+      "status": "open",
+      "country": "Kyrgyzstan",
+      "location": "Bishkek",
+      "publishedOn": "2026-08-20",
+      "deadline": "2026-11-06",
+      "description": [
+        "ISTC invites qualified suppliers to submit proposals for field sampling equipment for water monitoring. Full requirements are set out in the tender dossier.",
+        "The contract will be awarded to the supplier offering the best value for money in accordance with ISTC procurement rules."
+      ],
+      "scope": [
+        "Full scope is described in the tender dossier."
+      ],
+      "eligibility": [
+        "Legally registered company with relevant sector experience",
+        "Demonstrated capacity to deliver equivalent contracts in the region"
+      ],
+      "documents": [
+        {
+          "title": "Tender notice",
+          "format": "PDF",
+          "size": "210 KB",
+          "note": "Published 2026-08-20"
+        },
+        {
+          "title": "Submission form",
+          "format": "DOCX",
+          "size": "85 KB",
+          "note": "Published 2026-08-20"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "pagination": {
+      "total": 7
+    }
+  }
+}

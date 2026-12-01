@@ -1,0 +1,340 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------------------
+   Palette. Every value below is a semantic role, not a hue — components never
+   reference a raw colour. The dark block re-points the same roles, so a single
+   set of utilities covers both themes.
+   Contrast: body text ≥ 7:1, muted text ≥ 4.5:1, interactive borders ≥ 3:1.
+--------------------------------------------------------------------------- */
+:root {
+  --bg: #ffffff;
+  --bg-sunken: #f4f7fb;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-muted: #f0f4f9;
+  --border: #dbe3ec;
+  --border-strong: #b9c6d6;
+
+  --text: #10233a;
+  --text-muted: #4c5c72;
+  --text-inverse: #ffffff;
+
+  --brand: #2e4f77;
+  --brand-strong: #23486c;
+  --brand-deep: #12293f;
+  --brand-soft: #e4edf6;
+  --brand-contrast: #ffffff;
+
+  --accent: #c25a16;
+  --accent-strong: #a24a12;
+  --accent-soft: #fdece1;
+
+  --success: #0b6b4f;
+  --success-soft: #e3f5ee;
+  --warning: #8a5a00;
+  --warning-soft: #fdf3e0;
+  --neutral-soft: #eef1f5;
+
+  --ring: #c25a16;
+  --shadow-card: 0 1px 2px rgb(16 35 58 / 0.06), 0 8px 24px -16px rgb(16 35 58 / 0.28);
+  --shadow-raised: 0 2px 4px rgb(16 35 58 / 0.06), 0 18px 40px -24px rgb(16 35 58 / 0.35);
+}
+
+.dark {
+  --bg: #0d1622;
+  --bg-sunken: #0a121c;
+  --surface: #142132;
+  --surface-raised: #1b2c42;
+  --surface-muted: #1b2c42;
+  --border: #2a3d57;
+  --border-strong: #3d5473;
+
+  --text: #e8eef6;
+  --text-muted: #a3b3c8;
+  --text-inverse: #0d1622;
+
+  --brand: #6f9dcb;
+  --brand-strong: #8fb6dd;
+  --brand-deep: #0a121c;
+  --brand-soft: #1b2c42;
+  --brand-contrast: #0d1622;
+
+  --accent: #f0975c;
+  --accent-strong: #f7b183;
+  --accent-soft: #33221a;
+
+  --success: #4fc39c;
+  --success-soft: #102c25;
+  --warning: #e0b25f;
+  --warning-soft: #2e2517;
+  --neutral-soft: #1b2c42;
+
+  --ring: #f0975c;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -16px rgb(0 0 0 / 0.6);
+  --shadow-raised: 0 2px 4px rgb(0 0 0 / 0.45), 0 18px 40px -24px rgb(0 0 0 / 0.7);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-sunken: var(--bg-sunken);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --color-text: var(--text);
+  --color-muted: var(--text-muted);
+  --color-inverse: var(--text-inverse);
+
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-contrast: var(--brand-contrast);
+
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-neutral-soft: var(--neutral-soft);
+
+  --font-display: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-card: var(--shadow-card);
+  --shadow-raised: var(--shadow-raised);
+
+  /* 4px spacing scale, exposed for layout rhythm */
+  --spacing: 0.25rem;
+}
+
+/* --------------------------------------------------------------------------- */
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  font-synthesis-weight: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+/* One visible focus treatment everywhere, including keyboard nav inside cards. */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Tabular figures wherever numbers are compared in a column. */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Long-form text: capped measure, never justified. */
+.prose-istc {
+  max-width: 68ch;
+}
+.prose-istc p {
+  margin-bottom: 1.15rem;
+}
+.prose-istc p:last-child {
+  margin-bottom: 0;
+}
+.prose-istc ul {
+  margin: 0 0 1.15rem 0;
+  display: grid;
+  gap: 0.5rem;
+}
+.prose-istc li {
+  padding-left: 1.35rem;
+  position: relative;
+}
+.prose-istc li::before {
+  content: "";
+  position: absolute;
+  left: 0.35rem;
+  top: 0.7em;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+/* ---------------------------------------------------------------------------
+   Motion.
+
+   Three rules govern everything below:
+   1. Motion is opt-in per element, never global — no element moves without a
+      reason a reader could name.
+   2. Every entrance state is nested inside `prefers-reduced-motion:
+      no-preference` AND `html.js`. A reader who asks for less motion, or whose
+      JavaScript never runs, sees finished content rather than a blank page.
+   3. Durations stay under 600ms and easing decelerates, so the interface feels
+      responsive rather than staged.
+--------------------------------------------------------------------------- */
+
+@theme inline {
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-quick: 180ms;
+  --duration-base: 320ms;
+  --duration-reveal: 560ms;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Scroll reveal. The hidden state only exists once JS has confirmed it can
+     remove it again. */
+  html.js [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    transition:
+      opacity var(--duration-reveal) cubic-bezier(0.16, 1, 0.3, 1),
+      transform var(--duration-reveal) cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+
+  html.js [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Staggered lists: the items themselves carry the hidden state, so the list
+     element keeps its semantics and no wrapper is introduced. */
+  html.js [data-reveal-group] > * {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    transition:
+      opacity var(--duration-reveal) cubic-bezier(0.16, 1, 0.3, 1),
+      transform var(--duration-reveal) cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  html.js [data-reveal-group] > *.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Hero copy animates on load rather than on scroll — it is already in view. */
+  html.js [data-enter] {
+    animation: fade-up var(--duration-reveal) cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: var(--enter-delay, 0ms);
+  }
+
+  /* Result lists re-animate when a filter changes, which makes the change
+     legible instead of an instant swap the eye can miss. */
+  html.js [data-results] > * {
+    animation: fade-up var(--duration-base) cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /* A short stagger across the first rows keeps a long result set from
+     arriving as a single block. */
+  html.js [data-results] > *:nth-child(1) { animation-delay: 0ms; }
+  html.js [data-results] > *:nth-child(2) { animation-delay: 45ms; }
+  html.js [data-results] > *:nth-child(3) { animation-delay: 90ms; }
+  html.js [data-results] > *:nth-child(4) { animation-delay: 135ms; }
+  html.js [data-results] > *:nth-child(5) { animation-delay: 180ms; }
+  html.js [data-results] > *:nth-child(n + 6) { animation-delay: 215ms; }
+
+  [data-menu] {
+    animation: pop-in var(--duration-quick) cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  [data-route-fade] {
+    animation: fade-in var(--duration-base) ease-out both;
+  }
+}
+
+@media print {
+  html.js [data-reveal],
+  html.js [data-reveal-group] > *,
+  html.js [data-enter],
+  html.js [data-results] > * {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 100;
+  background: var(--brand);
+  color: var(--brand-contrast);
+  padding: 0.6rem 1rem;
+  border-radius: 0 0 8px 8px;
+  transition: top 0.15s ease;
+}
+.skip-link:focus {
+  top: 0;
+}

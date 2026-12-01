@@ -1,0 +1,68 @@
+{
+  "kind": "collectionType",
+  "collectionName": "tenders",
+  "info": {
+    "singularName": "tender",
+    "pluralName": "tenders",
+    "displayName": "Tender"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "slug": {
+      "type": "uid",
+      "targetField": "title"
+    },
+    "reference": {
+      "type": "string",
+      "required": true
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "category": {
+      "type": "enumeration",
+      "enum": [
+        "Goods",
+        "Services",
+        "Consultancy"
+      ],
+      "default": "Goods"
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": [
+        "open",
+        "closed"
+      ],
+      "default": "open"
+    },
+    "country": {
+      "type": "string"
+    },
+    "location": {
+      "type": "string"
+    },
+    "publishedOn": {
+      "type": "date"
+    },
+    "deadline": {
+      "type": "date"
+    },
+    "description": {
+      "type": "json"
+    },
+    "scope": {
+      "type": "json"
+    },
+    "eligibility": {
+      "type": "json"
+    },
+    "documents": {
+      "type": "json"
+    }
+  }
+}
